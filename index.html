@@ -2780,7 +2780,7 @@ body.no-scroll{overflow:hidden}
 <div>
   <span class="pill sun" style="align-self:flex-start;margin-bottom:8px">Transport With Driver Fleet</span>
   <h2>Langkawi Transport With Driver &amp; Van Service</h2>
-  <p>Relax and enjoy your holiday without driving fatigue. Experienced local drivers, clean &amp; cool vehicles, with free pickup at Kuah Jetty or Langkawi Airport.</p>
+  <p>Relax and enjoy your holiday without driving fatigue. Experienced local drivers, clean &amp; cool vehicles, with free pickup at Kuah Jetty or Langkawi Airport for half-day and full-day tours.</p>
 </div>
 <a class="btn-sun" href="#kereta" style="align-self:flex-start"><span>See all transport options &amp; rates</span> <span class="sq"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 </div>
@@ -2836,7 +2836,7 @@ body.no-scroll{overflow:hidden}
 <div class="page-head wrap">
   <div class="crumb"><a href="#utama">Home</a><span>/</span><span>Transport With Driver</span></div>
   <h1 class="display">Transport &amp; Van <i>With Driver</i></h1>
-  <p class="lede">Chauffeured vehicle and van service with dedicated local drivers. Airport transfers, half-day and full-day tours. Free pickup &amp; dropoff at Kuah Jetty and Langkawi Airport.</p>
+  <p class="lede">Chauffeured vehicle and van service with dedicated local drivers. Airport transfers, half-day and full-day tours. Free pickup &amp; dropoff at Kuah Jetty and Langkawi Airport with every tour.</p>
 </div>
 <section class="rent" style="padding-top:clamp(20px,3vw,36px)">
 <div class="rent-in">
@@ -2845,7 +2845,7 @@ body.no-scroll{overflow:hidden}
 <div class="perk-card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2"/></svg><h3>Experienced Local Drivers</h3><p>Knowledgeable local drivers who know every scenic shortcut and attraction in Langkawi.</p></div>
 <div class="perk-card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>Stress-Free Holiday</h3><p>Sit back in air-conditioned comfort while our driver handles navigation, traffic and parking.</p></div>
 <div class="perk-card"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="18"/></svg><h3>Clear Rates</h3><p>Pay by transfer, half-day or full-day tour, with the extra hour rate shown upfront.</p></div>
-<div class="perk-card"><svg width="34" height="34" aria-hidden="true" style="fill:none"><use href="#i-pin"/></svg><h3>Free Pickup &amp; Dropoff</h3><p>At Kuah Jetty and Langkawi Airport. Ready when you arrive.</p></div>
+<div class="perk-card"><svg width="34" height="34" aria-hidden="true" style="fill:none"><use href="#i-pin"/></svg><h3>Free Pickup for Tours</h3><p>Half-day and full-day tours include pickup &amp; dropoff at Kuah Jetty and Langkawi Airport.</p></div>
 </div>
 
 <div class="coll-head" id="koleksi" style="margin-top:clamp(28px,4vw,44px)">
@@ -4102,7 +4102,7 @@ body.no-scroll{overflow:hidden}
       var v = byId(vehicles, id); if(!v) return null;
       var opts = services.map(function(x){ return { label:x.label + ' (' + x.hint + ')', price:v.rates[x.id], unit:'' }; });
       var notes = ['Includes an experienced local driver. We assign one of the models above, subject to availability.',
-        'Extra hour: RM ' + v.rates.extra + '. Tour pickup time: 9:00 AM or 10:00 AM.', ROUTE_NOTE];
+        'Extra hour: RM ' + v.rates.extra + '. Tours include free pickup and dropoff at Kuah Jetty and Langkawi Airport.', ROUTE_NOTE];
       return { kind:kind, title:v.name, category:T('pengangkutan with driver','transport with driver'), img:v.img, veh:v, tag:v.pax, desc:v.models.join(' · '),
         meta:[],
         options:opts, sections:[], notes:notes, qtyLabel:'', opt:0, qty:1 };
