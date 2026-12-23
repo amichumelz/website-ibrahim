@@ -678,7 +678,8 @@ i{font-style:normal}
 .coll-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin:clamp(56px,7vw,92px) 0 24px}
 .coll-head h2{font-size:clamp(26px,2.8vw,34px);font-weight:700}
 
-.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1180px){.cars{grid-template-columns:1fr 1fr}}
 .car{display:flex;flex-direction:column;overflow:hidden;background:#F7F7F4;border-radius:var(--radius-md);border:1px solid #E5E2D8;transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
 .car:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);background:#fff}
 .car-img-wrap{overflow:hidden;position:relative;background:#fff}
@@ -686,14 +687,13 @@ i{font-style:normal}
 .car-pax{position:absolute;top:12px;right:12px;z-index:2;background:rgba(18,30,28,0.85);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
 .car-body{flex:1;display:flex;flex-direction:column;padding:20px}
 .car h3{font-size:19px;font-weight:700;line-height:1.3}
-.car-sub{margin:3px 0 16px;color:var(--mute);font-size:13px}
+.car-sub{margin:4px 0 16px;line-height:1.5;color:var(--mute);font-size:13px}
 .car-rates{margin:auto 0 0;padding:0}
 .car-rate{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #E2DFD6}
 .car-rate dt{font-size:14.5px;font-weight:600;line-height:1.35}
 .car-rate dt small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
 .car-rate dd{margin:0;white-space:nowrap;font-size:20px;font-weight:800;line-height:1;color:var(--accent-teal);font-variant-numeric:tabular-nums}
 .car-rate dd small{font-size:13px;font-weight:600;color:var(--mute);margin-right:4px}
-.car-rate dd.ask{font-size:14px;font-weight:700}
 .car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .car-extra{font-size:13px;color:var(--mute)}
 .car-extra b{color:var(--accent-teal);font-weight:800;margin-left:4px}
@@ -2752,7 +2752,7 @@ body.no-scroll{overflow:hidden}
 </div>
 <div class="trio reveal-stagger" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
 <a href="#aktiviti"><span class="num">01</span><span class="serif">Activity Packages</span><span class="mute">Island hopping, Kilim mangroves, snorkeling, sunset cruises, cable car, ATV and park tickets.</span></a>
-<a href="#kereta"><span class="num">02</span><span class="serif">Transport With Driver</span><span class="mute">Airport &amp; jetty pickup. Sedans, MPVs, 14-seater vans &amp; VIP charters with experienced local drivers.</span></a>
+<a href="#kereta"><span class="num">02</span><span class="serif">Transport With Driver</span><span class="mute">Airport &amp; jetty pickup. Sedans, MPVs &amp; vans for up to 12 pax with experienced local drivers.</span></a>
 </div>
 </div>
 </section>
@@ -2787,13 +2787,12 @@ body.no-scroll{overflow:hidden}
 <div class="rent-in">
 <div class="coll-head" style="margin-top:clamp(36px,5vw,56px)">
   <div>
-    <h2>Popular Transport With Driver Options</h2>
-    <p class="mute sm" style="margin-top:2px">One-way transfers, half-day and full-day tours. All rates include driver.</p>
+    <h2>Transport With Driver Options</h2>
+    <p class="mute sm" style="margin-top:2px">Airport transfer, half-day and full-day tours. All rates include driver.</p>
   </div>
 </div>
 <div class="cars" id="homeCars"></div>
 <div class="more-row">
-  <span class="count" id="homeCarsCount"></span>
   <a class="btn-sun" href="#kereta"><span>View all transport options</span> <span class="sq"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 </div>
 </div>
@@ -2837,7 +2836,7 @@ body.no-scroll{overflow:hidden}
 <div class="page-head wrap">
   <div class="crumb"><a href="#utama">Home</a><span>/</span><span>Transport With Driver</span></div>
   <h1 class="display">Transport &amp; Van <i>With Driver</i></h1>
-  <p class="lede">Chauffeured vehicle and van service with dedicated local drivers. One-way transfers, half-day and full-day tours. Free pickup &amp; dropoff at Kuah Jetty and Langkawi Airport.</p>
+  <p class="lede">Chauffeured vehicle and van service with dedicated local drivers. Airport transfers, half-day and full-day tours. Free pickup &amp; dropoff at Kuah Jetty and Langkawi Airport.</p>
 </div>
 <section class="rent" style="padding-top:clamp(20px,3vw,36px)">
 <div class="rent-in">
@@ -2852,24 +2851,23 @@ body.no-scroll{overflow:hidden}
 <div class="coll-head" id="koleksi" style="margin-top:clamp(28px,4vw,44px)">
   <div>
     <h2>Our Chauffeured Transport Fleet</h2>
-    <p class="mute sm" style="margin-top:2px">Select your preferred vehicle below to book with private driver. 100% full payment required upon booking.</p>
+    <p class="mute sm" style="margin-top:2px">Choose a vehicle type for your group size and we assign the car. 100% full payment required upon booking.</p>
   </div>
   <button class="btn-sun" type="button" id="btnShowTableTop" style="height:42px;font-size:13.5px;padding:0 18px">Compare All Prices</button>
 </div>
 
-<div class="car-filter-row" id="vehFilters" role="group" aria-label="Transport categories"></div>
 <div class="cars" id="carsContainer"></div>
 
 <div class="price-table-wrap" id="priceTableWrap" hidden>
   <div style="padding:16px 20px;background:#172B28;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px">
     <div>
       <h3 style="font-size:17px;font-weight:700">Transport With Driver Price List — AFNAN LANGKAWI TOUR &amp; TRANSPORT WITH DRIVER</h3>
-      <p class="sm" style="color:var(--sun);margin-top:2px">Transfer is one way. Half-day tours are 4–5 hours and full-day tours 8–10 hours, driver included.</p>
+      <p class="sm" style="color:var(--sun);margin-top:2px">Airport transfer is one way. Half-day tours are 4 hours and full-day tours 8 hours, driver included.</p>
     </div>
     <button class="close-btn" id="btnClosePriceTable" type="button" style="color:#fff;background:rgba(255,255,255,0.15);flex:none" aria-label="Close table">&times;</button>
   </div>
   <table class="price-table">
-    <thead><tr><th>No.</th><th>Vehicle Model</th><th>Category</th><th>Transfer</th><th>Half-Day (4–5 hrs)</th><th>Full-Day (8–10 hrs)</th><th>Extra Hour</th><th></th></tr></thead>
+    <thead><tr><th>No.</th><th>Vehicle Type</th><th>Passengers</th><th>Airport Transfer</th><th>Half-Day (4 hrs)</th><th>Full-Day (8 hrs)</th><th>Extra Hour</th><th></th></tr></thead>
     <tbody id="priceTableBody"></tbody>
   </table>
 </div>
@@ -2887,7 +2885,7 @@ body.no-scroll{overflow:hidden}
 <div class="steps-img" role="img" aria-label="Coastal road in Langkawi"></div>
 <div class="steps-body">
 <h2>Book transport with driver in 3 easy steps</h2>
-<div class="step"><b>01</b><div><h3>Choose Your Vehicle &amp; Dates</h3><p>Select sedan, family MPV, 14-seater van, 4x4 or VIP Vellfire with driver according to your group size.</p></div></div>
+<div class="step"><b>01</b><div><h3>Choose Your Vehicle Type &amp; Date</h3><p>Pick the type that fits your group, from a sedan for 1–4 pax to a van for 9–12 pax.</p></div></div>
 <div class="step"><b>02</b><div><h3>Send Your Booking</h3><p>Add it to the cart, fill in your details and send the booking to our WhatsApp. We confirm availability and payment there.</p></div></div>
 <div class="step"><b>03</b><div><h3>Greeted by Your Driver</h3><p>Your driver greets you at Kuah Jetty or Langkawi Airport and takes care of the whole trip.</p></div></div>
 </div>
@@ -3521,6 +3519,7 @@ body.no-scroll{overflow:hidden}
       <div class="form-grp">
         <label for="vbmService">Service *</label>
         <select id="vbmService"></select>
+        <span class="sm mute" id="vbmRouteNote" style="display:block;margin-top:6px"></span>
       </div>
 
       <!-- Pickup Time & Number of Trips / Days -->
@@ -3800,55 +3799,28 @@ body.no-scroll{overflow:hidden}
   }
 
   // =========================================================
-  // DATA: VEHICLES. Photos go in images/cars/<file> (placeholder shown until the file exists)
+  // DATA: VEHICLE TYPES. Customers book a type, not a specific car; "models" lists what we may assign.
+  // Rates are in RM, driver included, the same for every date. Photos go in images/cars/<file>.
   // =========================================================
-  var vehCats = [
-    { id:'all', label:['Semua Kenderaan','All transport'] },
-    { id:'kompak', label:['Kompak','Compact'] },
-    { id:'sedan', label:'Sedan' },
-    { id:'mpv', label:['MPV & Van','MPV & Van'] },
-    { id:'vip', label:['SUV, 4x4 & VIP','SUV, 4x4 & VIP'] }
-  ];
-  // Transport rates in RM, the same for every date. A [from, to] range is shown but can't be paid online,
-  // and a missing rate shows "Ask for rate"; customers WhatsApp us for both.
-  var SEDAN_RATES = { transfer:100, half:180, full:350, extra:40 };
-  var PREMIUM_MPV_RATES = { transfer:130, half:280, full:480, extra:50 };
-  var VAN_RATES = { transfer:[150,250], half:400, full:800 };
-  var P5 = ['5 Orang','5 people'], P7 = ['7 Orang','7 people'];
   var vehicles = [
-
-    { id:'c_axia_old', file:'axia-old.jpg', name:'Perodua AXIA (Old Model)', cat:'kompak', catLabel:['Kompak Jimat','Budget compact'], tag:['Ekonomi Jimat','Budget pick'], seats:P5, trans:'Auto', luggage:['2 Beg','2 bags'], rates:{} },
-    { id:'c_axia_new', file:'axia-new.jpg', best:true, name:'Perodua AXIA (New Model)', cat:'kompak', catLabel:['Kompak Jimat','Budget compact'], tag:['Model Terkini','Latest model'], seats:P5, trans:'Auto', luggage:['2 Beg','2 bags'], rates:{} },
-    { id:'c_myvi', file:'myvi.jpg', name:'Perodua MYVI', cat:'kompak', catLabel:['Kompak','Compact'], tag:['Kegemaran Ramai','Crowd favourite'], seats:P5, trans:'Auto', luggage:['2-3 Beg','2-3 bags'], rates:{} },
-
-    { id:'s_bezza', file:'bezza.jpg', best:true, name:'Perodua BEZZA', cat:'sedan', catLabel:['Sedan Selesa','Comfort sedan'], tag:['Boot Luas 508L','508L boot'], seats:P5, trans:'Auto', luggage:['3-4 Beg','3-4 bags'], rates:SEDAN_RATES },
-    { id:'s_almera', file:'almera.jpg', name:'Nissan ALMERA', cat:'sedan', catLabel:['Sedan Selesa','Comfort sedan'], tag:['Selesa & Senyap','Quiet & comfy'], seats:P5, trans:'Auto', luggage:['3-4 Beg','3-4 bags'], rates:SEDAN_RATES },
-    { id:'s_vios', file:'vios.jpg', name:'Toyota VIOS (2023)', cat:'sedan', catLabel:['Sedan Selesa','Comfort sedan'], tag:['Generasi Baru','New generation'], seats:P5, trans:'Auto', luggage:['3-4 Beg','3-4 bags'], rates:SEDAN_RATES },
-    { id:'s_city', file:'city.jpg', name:'Honda CITY (2023)', cat:'sedan', catLabel:['Sedan Selesa','Comfort sedan'], tag:'V-Spec Premium', seats:P5, trans:'Auto', luggage:['3-4 Beg','3-4 bags'], rates:SEDAN_RATES },
-
-    { id:'m_avanza', file:'avanza.jpg', best:true, name:'Toyota AVANZA (Old Model)', cat:'mpv', catLabel:'MPV 7-Seat', tag:['Keluarga Selesa','Family comfort'], seats:P7, trans:'Auto', luggage:['3 Beg','3 bags'], rates:{} },
-    { id:'m_serena', file:'serena.jpg', name:'Nissan SERENA Highway Star', cat:'mpv', catLabel:'MPV 7-Seat', tag:['Pintu Slaid Auto','Auto sliding doors'], seats:P7, trans:'Auto', luggage:['4 Beg','4 bags'], rates:PREMIUM_MPV_RATES },
-    { id:'v_van14', file:'van-14-seater.jpg', name:'VAN 14-Seater (Toyota Hiace)', cat:'mpv', catLabel:['Van Rombongan','Group van'], tag:['Kapasiti 14 Pax','Seats 14'], seats:['14 Orang','14 people'], trans:'Manual/Auto', luggage:['6+ Beg','6+ bags'], rates:VAN_RATES },
-    { id:'m_zenix', file:'innova-zenix.jpg', name:'Toyota INNOVA ZENIX', cat:'mpv', catLabel:'Premium MPV', tag:['Model Terbaharu','Newest model'], seats:['7-8 Orang','7-8 people'], trans:'Auto', luggage:['4-5 Beg','4-5 bags'], rates:PREMIUM_MPV_RATES },
-    { id:'v_starex', file:'starex.jpg', name:'Hyundai STAREX (12-Seater)', cat:'mpv', catLabel:'VIP MPV 12-Seat', tag:'Captain Seats VIP', seats:['11-12 Orang','11-12 people'], trans:'Auto', luggage:['5 Beg','5 bags'], rates:{} },
-
-    { id:'suv_crv', file:'crv.jpg', name:'Honda CR-V', cat:'vip', catLabel:['SUV Selesa','Comfort SUV'], tag:['Tinggi & Premium','Tall & premium'], seats:P5, trans:'Auto', luggage:['4 Beg','4 bags'], rates:{} },
-    { id:'suv_hilux', file:'hilux.jpg', name:'Toyota HILUX 4x4', cat:'vip', catLabel:'Pickup 4x4', tag:['Gagah & Lasak','Tough & rugged'], seats:P5, trans:'Auto', luggage:['Kargo Luas','Big cargo bed'], rates:{} },
-    { id:'vip_velfire', file:'vellfire.jpg', name:'Toyota VELLFIRE VIP', cat:'vip', catLabel:['Mewah Eksekutif','Executive luxury'], tag:'Pilot Seats VIP', seats:P7, trans:'Auto', luggage:['4-5 Beg','4-5 bags'], rates:{} }
+    { id:'t_sedan', file:'vios.jpg', fb:'images/car_sedan.jpg', name:'Sedan / Small Car', pax:'1–4 pax',
+      models:['Toyota Vios','Nissan Almera','Honda City','Perodua Bezza'], rates:{ transfer:70, half:150, full:250, extra:35 } },
+    { id:'t_mpv', file:'avanza.jpg', fb:'images/car_mpv.jpg', name:'Medium MPV', pax:'5–6 pax',
+      models:['Toyota Innova','Toyota Veloz','Toyota Avanza','Perodua New Alza'], rates:{ transfer:90, half:200, full:300, extra:40 } },
+    { id:'t_mpvvan', file:'innova-zenix.jpg', fb:'images/car_mpv.jpg', name:'MPV / Van', pax:'7–8 pax',
+      models:['Toyota Innova Zenix','Hyundai Starex','Nissan Urvan','Toyota Hiace'], rates:{ transfer:120, half:250, full:350, extra:45 } },
+    { id:'t_van', file:'van-14-seater.jpg', fb:'images/car_mpv.jpg', name:'Van', pax:'9–12 pax',
+      models:['Toyota New Hiace','Nissan Urvan','CAM Placer'], rates:{ transfer:150, half:300, full:450, extra:50 } }
   ];
   vehicles.forEach(function(v){ v.img = 'images/cars/' + v.file; });
 
   var services = [
-    { id:'transfer', label:'Transfer', hint:'One way', unit:['Trip','Trips'], qtyLabel:'Number of Trips *' },
-    { id:'half', label:'Half-Day Tour', hint:'4–5 hours', unit:['Day','Days'], qtyLabel:'Number of Days *' },
-    { id:'full', label:'Full-Day Tour', hint:'8–10 hours', unit:['Day','Days'], qtyLabel:'Number of Days *' }
+    { id:'transfer', label:'Airport Transfer', hint:'One way', unit:['Trip','Trips'], qtyLabel:'Number of Trips *' },
+    { id:'half', label:'Half-Day Tour', hint:'4 hours', unit:['Day','Days'], qtyLabel:'Number of Days *' },
+    { id:'full', label:'Full-Day Tour', hint:'8 hours', unit:['Day','Days'], qtyLabel:'Number of Days *' }
   ];
-  var activeSeason = 'normal', activeVehCat = 'all', activeActCat = 'all';
-  function vehRate(v, svcId){ return v.rates[svcId] == null ? null : v.rates[svcId]; }
-  function rateText(rate){ return Array.isArray(rate) ? rate.join('–') : String(rate); }
-  function canBook(v, svcId){ return typeof vehRate(v, svcId) === 'number'; }
-  function bookableServices(v){ return services.filter(function(x){ return canBook(v, x.id); }); }
-  function bookLabel(v, label){ return bookableServices(v).length ? label : 'Ask on WhatsApp'; }
+  var activeSeason = 'normal', activeActCat = 'all';
+  var ROUTE_NOTE = 'Routes to Datai, Andaman and Gunung Raya have different rates. Please WhatsApp us before booking these routes.';
   function qtyText(svc, n){ return n + ' ' + svc.unit[n === 1 ? 0 : 1]; }
   // Quantity wording for a saved booking (bookings saved before services existed only have days)
   function bookingQty(b){ return b.duration || (b.days + (b.days == 1 ? ' Day' : ' Days')); }
@@ -4076,57 +4048,42 @@ body.no-scroll{overflow:hidden}
   // =========================================================
   // RENDER: VEHICLES
   // =========================================================
-  var catFallback = { kompak:'images/car_compact.jpg', sedan:'images/car_sedan.jpg', mpv:'images/car_mpv.jpg', vip:'images/car_luxury.jpg' };
   function carPhoto(v){
-    var fb = catFallback[v.cat] || 'images/rent_hero.jpg';
     return '<div class="ph" aria-hidden="true"><svg aria-hidden="true"><use href="#i-car"/></svg></div>' +
-      '<img class="car-photo" src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fb + '\'">';
-  }
-  // Passengers a vehicle takes: its highest seat count minus the driver's seat
-  function paxText(v){
-    return '1–' + (Math.max.apply(null, tr(v.seats).match(/\d+/g).map(Number)) - 1) + ' pax';
+      '<img class="car-photo" src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fb + '\'">';
   }
   function carRate(svc, price){
     return '<div class="car-rate"><dt>' + svc.label + '<small>' + svc.hint + '</small></dt>' +
-      (price == null ? '<dd class="ask">' + T('Tanya harga','Ask for rate') + '</dd>' : '<dd><small>RM</small>' + rateText(price) + '</dd>') + '</div>';
+      '<dd><small>RM</small>' + price + '</dd></div>';
   }
   function carCard(v){
     return '<article class="car">' +
-      '<div class="car-img-wrap">' + carPhoto(v) + '<span class="car-pax">' + paxText(v) + '</span></div>' +
+      '<div class="car-img-wrap">' + carPhoto(v) + '<span class="car-pax">' + v.pax + '</span></div>' +
       '<div class="car-body">' +
         '<h3>' + esc(v.name) + '</h3>' +
-        '<p class="car-sub">' + esc(tr(v.catLabel)) + ' &middot; ' + esc(tr(v.luggage)) + '</p>' +
+        '<p class="car-sub">' + v.models.map(esc).join(' &middot; ') + '</p>' +
         '<dl class="car-rates">' +
-          services.map(function(x){ return carRate(x, vehRate(v, x.id)); }).join('') +
+          services.map(function(x){ return carRate(x, v.rates[x.id]); }).join('') +
         '</dl>' +
         '<div class="car-foot">' +
           '<button class="car-more" type="button" data-detail="veh:' + v.id + '" aria-label="' + T('Butiran','Details') + ': ' + esc(v.name) + '">' + T('Butiran','Details') + '</button>' +
-          (vehRate(v, 'extra') == null ? '' : '<span class="car-extra">' + T('Jam tambahan','Extra hour') + ' <b>RM ' + vehRate(v, 'extra') + '</b></span>') +
+          '<span class="car-extra">' + T('Jam tambahan','Extra hour') + ' <b>RM ' + v.rates.extra + '</b></span>' +
         '</div>' +
-        '<button class="car-reserve" type="button" data-bookveh="' + v.id + '" aria-label="' + bookLabel(v, T('Tempah','Reserve')) + ': ' + esc(v.name) + '">' + bookLabel(v, T('Tempah','Reserve')) + '</button>' +
+        '<button class="car-reserve" type="button" data-bookveh="' + v.id + '" aria-label="' + T('Tempah','Reserve') + ': ' + esc(v.name) + '">' + T('Tempah','Reserve') + '</button>' +
       '</div></article>';
   }
   function renderVehicles(){
-    $('homeCars').innerHTML = vehicles.filter(function(v){ return v.best; }).map(function(v){ return carCard(v); }).join('');
-    $('homeCarsCount').textContent = T('Ada ' + vehicles.length + ' pilihan pengangkutan', vehicles.length + ' transport options in total');
-    $('vehFilters').innerHTML = vehCats.map(function(c){
-      var n = c.id === 'all' ? vehicles.length : vehicles.filter(function(v){ return v.cat === c.id; }).length;
-      return '<button class="filter-tab' + (c.id === activeVehCat ? ' active' : '') + '" type="button" aria-pressed="' + (c.id === activeVehCat) + '" data-vehcat="' + c.id + '">' + esc(tr(c.label)) + ' (' + n + ')</button>';
-    }).join('');
-    $('carsContainer').innerHTML = vehicles.filter(function(v){ return activeVehCat === 'all' || v.cat === activeVehCat; }).map(function(v){ return carCard(v); }).join('');
+    $('homeCars').innerHTML = $('carsContainer').innerHTML = vehicles.map(carCard).join('');
 
     $('priceTableBody').innerHTML = vehicles.map(function(v, i){
-      function cell(svcId){
-        var val = vehRate(v, svcId);
-        return '<td class="col-rate">' + (val == null ? 'Ask' : 'RM ' + rateText(val)) + '</td>';
-      }
+      function cell(id){ return '<td class="col-rate">RM ' + v.rates[id] + '</td>'; }
       return '<tr><td style="font-weight:700;color:var(--mute)">' + (i + 1) + '</td>' +
         '<td class="col-model">' + esc(v.name) + '</td>' +
-        '<td><span class="sm mute">' + esc(tr(v.catLabel)) + '</span></td>' +
+        '<td><span class="sm mute">' + v.pax + '</span></td>' +
         cell('transfer') + cell('half') + cell('full') + cell('extra') +
         '<td><div style="display:flex;gap:6px">' +
           '<button class="btn-ghost" type="button" data-detail="veh:' + v.id + '" style="height:34px;font-size:12px">' + T('Butiran','Details') + '</button>' +
-          '<button class="btn-sun" type="button" data-bookveh="' + v.id + '" style="height:34px;font-size:12px;padding:0 12px;white-space:nowrap">' + bookLabel(v, T('Tempah','Book')) + '</button>' +
+          '<button class="btn-sun" type="button" data-bookveh="' + v.id + '" style="height:34px;font-size:12px;padding:0 12px;white-space:nowrap">' + T('Tempah','Book') + '</button>' +
         '</div></td></tr>';
     }).join('');
   }
@@ -4143,13 +4100,11 @@ body.no-scroll{overflow:hidden}
   function buildDetail(kind, id){
     if(kind === 'veh'){
       var v = byId(vehicles, id); if(!v) return null;
-      var opts = services.filter(function(x){ return vehRate(v, x.id) != null; }).map(function(x){ return { label:x.label + ' (' + x.hint + ')', price:rateText(vehRate(v, x.id)), unit:'' }; });
-      var notes = [T('Termasuk khidmat pemandu tempatan berpengalaman. Jemputan percuma di Jeti Kuah & Airport Langkawi.','Includes experienced local driver service. Free pickup at Kuah Jetty & Langkawi Airport.')];
-      if(vehRate(v, 'extra') != null) notes.push('Extra hour: RM ' + vehRate(v, 'extra') + '.');
-      if(!opts.length) notes.push('Please WhatsApp us for the rate of this vehicle.');
-      else services.forEach(function(x){ if(!canBook(v, x.id)) notes.push(x.label + ': please WhatsApp us for the exact rate.'); });
-      return { kind:kind, title:v.name, category:T('pengangkutan with driver','transport with driver'), img:v.img, veh:v, tag:tr(v.tag), desc:tr(v.catLabel),
-        meta:[T('Penumpang: ','Passengers: ') + paxText(v), 'Gear: ' + v.trans, T('Bagasi: ','Luggage: ') + tr(v.luggage)],
+      var opts = services.map(function(x){ return { label:x.label + ' (' + x.hint + ')', price:v.rates[x.id], unit:'' }; });
+      var notes = ['Includes an experienced local driver. We assign one of the models above, subject to availability.',
+        'Extra hour: RM ' + v.rates.extra + '. Tour pickup time: 9:00 AM or 10:00 AM.', ROUTE_NOTE];
+      return { kind:kind, title:v.name, category:T('pengangkutan with driver','transport with driver'), img:v.img, veh:v, tag:v.pax, desc:v.models.join(' · '),
+        meta:[],
         options:opts, sections:[], notes:notes, qtyLabel:'', opt:0, qty:1 };
     }
     return null;
@@ -4165,12 +4120,12 @@ body.no-scroll{overflow:hidden}
       '<div class="dt-body">' +
         '<div><h3 id="dtTitle">' + esc(d.title) + '</h3><p class="mute" style="margin-top:6px">' + esc(d.desc) + '</p>' +
           (d.meta.length ? '<div class="dt-meta">' + d.meta.map(function(m){ return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
-        (d.options.length ? '<div><h4>' + (d.options.length > 1 && !d.veh ? T('Pilih harga','Choose a price') : T('Harga','Price')) + '</h4><div class="dt-opts">' +
+        '<div><h4>' + (d.options.length > 1 && !d.veh ? T('Pilih harga','Choose a price') : T('Harga','Price')) + '</h4><div class="dt-opts">' +
           d.options.map(function(op, i){
             return '<label class="dt-opt' + (i === d.opt && !d.veh ? ' sel' : '') + '">' +
               (d.options.length > 1 && !d.veh ? '<input type="radio" name="dtOpt" value="' + i + '"' + (i === d.opt ? ' checked' : '') + '>' : '') +
               '<span>' + esc(op.label) + '</span><b>RM ' + op.price + (op.unit ? ' / ' + esc(op.unit) : '') + '</b></label>';
-          }).join('') + '</div></div>' : '') +
+          }).join('') + '</div></div>' +
         d.sections.map(function(s){
           return '<div><h4>' + esc(s.title) + '</h4><ul class="dt-list">' + s.items.map(function(it){ return '<li>' + esc(it) + '</li>'; }).join('') + '</ul></div>';
         }).join('') +
@@ -4179,7 +4134,7 @@ body.no-scroll{overflow:hidden}
       '</div>' +
       '<div class="dt-foot">' +
         (d.veh
-          ? '<button class="btn-checkout" type="button" data-bookveh="' + d.veh.id + '" style="flex:1">' + icon('i-car', 18) + ' ' + bookLabel(d.veh, T('Tempah Pengangkutan','Book Transport')) + '</button>'
+          ? '<button class="btn-checkout" type="button" data-bookveh="' + d.veh.id + '" style="flex:1">' + icon('i-car', 18) + ' ' + T('Tempah Pengangkutan','Book Transport') + '</button>'
           : '<div class="dt-qty"><span>' + esc(d.qtyLabel) + '</span>' +
               '<button class="qty-btn" type="button" data-dtqty="-1" aria-label="' + T('Kurang','Less') + '">&minus;</button>' +
               '<span class="qty-val" id="dtQty">' + d.qty + '</span>' +
@@ -4731,10 +4686,6 @@ body.no-scroll{overflow:hidden}
   function openVehBooking(vehId){
     var v = byId(vehicles, vehId);
     if(!v) return;
-    if(!bookableServices(v).length){
-      window.open(waUrl('Hello AFNAN LANGKAWI TOUR & TRANSPORT WITH DRIVER, I would like to ask for the ' + v.name + ' rate (with driver).'), '_blank', 'noopener');
-      return;
-    }
     selectedVeh = v;
 
     if($('detailModal') && $('detailModal').classList.contains('open')) closeDetail();
@@ -4742,9 +4693,9 @@ body.no-scroll{overflow:hidden}
     $('vbmCarImg').src = v.img;
     $('vbmCarImg').alt = v.name;
     $('vbmCarName').textContent = v.name;
-    $('vbmCarMeta').textContent = paxText(v) + ' • ' + v.trans + ' • ' + tr(v.luggage);
+    $('vbmCarMeta').textContent = v.pax + ' • ' + v.models.join(', ');
 
-    renderVehServices();
+    renderVehQty();
 
     // Initialize pickup date to tomorrow if not set
     if(!selectedVehDateKey){
@@ -4851,16 +4802,8 @@ body.no-scroll{overflow:hidden}
   }
 
   function selectedService(){ return byId(services, $('vbmService').value); }
-  function renderVehServices(){
-    var prev = $('vbmService').value, list = bookableServices(selectedVeh);
-    $('vbmService').innerHTML = services.map(function(x){
-      return canBook(selectedVeh, x.id)
-        ? '<option value="' + x.id + '">' + x.label + ' (' + x.hint + ')</option>'
-        : '<option value="' + x.id + '" disabled>' + x.label + ' (please WhatsApp us)</option>';
-    }).join('');
-    $('vbmService').value = byId(list, prev) ? prev : list[0].id;
-    renderVehQty();
-  }
+  $('vbmService').innerHTML = services.map(function(x){ return '<option value="' + x.id + '">' + x.label + ' (' + x.hint + ')</option>'; }).join('');
+  $('vbmRouteNote').textContent = ROUTE_NOTE;
   function renderVehQty(){
     var svc = selectedService(), prev = $('vbmDays').value || '1';
     $('vbmDaysLabel').textContent = svc.qtyLabel;
@@ -4871,7 +4814,7 @@ body.no-scroll{overflow:hidden}
   function updateVehBookingPrice(){
     if(!selectedVeh) return;
     var svc = selectedService();
-    var rate = vehRate(selectedVeh, svc.id);
+    var rate = selectedVeh.rates[svc.id];
 
     var days = Number($('vbmDays').value) || 1;
     var subtotal = rate * days;
@@ -4980,16 +4923,18 @@ body.no-scroll{overflow:hidden}
     }
 
     var svc = selectedService();
-    var rate = vehRate(selectedVeh, svc.id);
+    var rate = selectedVeh.rates[svc.id];
     var subtotal = rate * days;
     var isOnline = isOnlineMethod(vehPayMethod);
     var fee = isOnline ? calcProcessingFee(subtotal) : 0;
     var grandTotal = Math.round((subtotal + fee) * 100) / 100;
 
+    var vehTitle = selectedVeh.name + ' (' + selectedVeh.pax + ')';
+
     var bookingData = {
       type: 'vehicle_transport',
       vehId: selectedVeh.id,
-      vehName: selectedVeh.name,
+      vehName: vehTitle,
       vehImg: selectedVeh.img,
       name: name,
       phone: phone,
@@ -5023,7 +4968,7 @@ body.no-scroll{overflow:hidden}
     try {
       localStorage.setItem('stripe_last_booking', JSON.stringify(bookingData));
 
-      var itemTitle = selectedVeh.name + ' with Driver (' + svc.label + ' • ' + dateStr + ' ' + time + ' • ' + qtyText(svc, days) + ')';
+      var itemTitle = vehTitle + ' with Driver (' + svc.label + ' • ' + dateStr + ' ' + time + ' • ' + qtyText(svc, days) + ')';
       var resp = await fetch(STRIPE_WORKER_URL.replace(/\/+$/, '') + '/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -5360,7 +5305,6 @@ body.no-scroll{overflow:hidden}
     if((el = e.target.closest('[data-pay-cal-date]')) && !el.disabled){ selectPayCalendarDate(el.dataset.payCalDate); return; }
     if((el = e.target.closest('[data-quick]'))){ var q = el.dataset.quick.split('|'); quickAdd(q[0], Number(q[1]), q[2], q[3], 1); return; }
     if((el = e.target.closest('[data-actcat]'))){ activeActCat = el.dataset.actcat; renderActs(); return; }
-    if((el = e.target.closest('[data-vehcat]'))){ activeVehCat = el.dataset.vehcat; renderVehicles(); return; }
     if((el = e.target.closest('[data-cal-date]')) && !el.disabled){ selectCalendarDate(el.dataset.calDate); return; }
   });
   document.addEventListener('keydown', function(e){
