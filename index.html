@@ -680,31 +680,60 @@ i{font-style:normal}
 
 .cars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 @media (max-width:1180px){.cars{grid-template-columns:1fr 1fr}}
-.car{display:flex;flex-direction:column;overflow:hidden;background:#F7F7F4;border-radius:var(--radius-md);border:1px solid #E5E2D8;transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
-.car:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);background:#fff}
+.car{display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:18px;border:1px solid #E8E6DF;box-shadow:0 1px 2px rgba(18,30,28,.04);transition:box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.car:hover{border-color:#D6D3C8;box-shadow:0 14px 34px -12px rgba(18,30,28,.18)}
 .car-img-wrap{overflow:hidden;position:relative;background:#fff}
-.car .car-img-wrap{aspect-ratio:16/9;border-bottom:1px solid #E5E2D8}
-.car-pax{position:absolute;top:12px;right:12px;z-index:2;background:rgba(18,30,28,0.85);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
-.car-body{flex:1;display:flex;flex-direction:column;padding:20px}
-.car h3{font-size:19px;font-weight:700;line-height:1.3}
-.car-sub{margin:4px 0 16px;line-height:1.5;color:var(--mute);font-size:13px}
-.car-rates{margin:auto 0 0;display:flex;flex-direction:column;gap:8px}
-.car-rate{position:relative;display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:2px solid #E2DFD6;border-radius:var(--radius-sm);cursor:pointer;transition:border-color .15s ease,background .15s ease}
-.car-rate:hover{border-color:#B9B5A8}
-.car-rate:has(input:checked){border-color:var(--deep);background:#FFFBEA}
-.car-rate:has(input:focus-visible){outline:2px solid var(--accent-teal);outline-offset:2px}
-.car-rate input{accent-color:var(--deep);width:16px;height:16px;flex:none;margin:0}
-.car-rate-name{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3}
+.car .car-img-wrap{aspect-ratio:3/2;background:#F1F0EA}
+.car-pax{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:var(--deep);font-size:12px;font-weight:700;line-height:1;padding:7px 11px;border-radius:999px;box-shadow:0 1px 4px rgba(18,30,28,.1)}
+.car-body{flex:1;display:flex;flex-direction:column;padding:18px 18px 20px}
+.car h3{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.car-sub{margin:5px 0 16px;color:var(--mute);font-size:13px;line-height:1.5;text-wrap:pretty}
+.car-rates{margin-top:auto;border:1px solid #E2DFD6;border-radius:12px;overflow:hidden}
+.car-rate{position:relative;display:flex;align-items:center;gap:11px;min-height:58px;padding:9px 13px;cursor:pointer;transition:background .2s ease}
+.car-rate + .car-rate{border-top:1px solid #ECEAE3}
+.car-rate:hover{background:#FAFAF7}
+.car-rate:has(input:checked){background:#EEF3F1}
+.car-rate:has(input:focus-visible){outline:2px solid var(--accent-teal);outline-offset:-2px;border-radius:12px}
+.car-rate input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border:1.5px solid #BDBAAF;border-radius:50%;background:#fff;cursor:pointer;transition:border .15s ease}
+.car-rate input:checked{border:5.5px solid var(--accent-teal)}
+.car-rate input:focus{outline:none}
+.car-rate-name{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35}
 .car-rate-name small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
-.car-rate b{white-space:nowrap;font-size:18px;font-weight:800;line-height:1;color:var(--accent-teal);font-variant-numeric:tabular-nums}
-.car-rate b small{font-size:12px;font-weight:600;color:var(--mute);margin-right:3px}
-.car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.car-rate b{white-space:nowrap;font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 10px}
 .car-extra{font-size:13px;color:var(--mute)}
-.car-extra b{color:var(--accent-teal);font-weight:800;margin-left:4px}
-.car-more{min-height:40px;margin:0;padding:0;color:var(--ink);font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:5px}
-.car-more:hover{color:var(--accent-teal)}
-.car-reserve{width:100%;min-height:46px;border-radius:var(--radius-sm);background:var(--deep);color:var(--sun);font-size:14px;font-weight:700;transition:all .25s var(--ease)}
-.car-reserve:hover{background:var(--sun);color:#111}
+.car-extra b{color:var(--ink);font-weight:600}
+.car-more{min-height:40px;margin:0;padding:0;color:var(--accent-teal);font-size:13px;font-weight:700}
+.car-more:hover{text-decoration:underline;text-underline-offset:4px}
+.car-reserve{width:100%;min-height:48px;border-radius:10px;background:var(--deep);color:#fff;font-size:14.5px;font-weight:700;transition:background .2s ease}
+.car-reserve:hover{background:var(--accent-teal)}
+.car-more:focus-visible,.car-reserve:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+/* Transport booking popup */
+#vehBookingModal .pay-card{max-width:540px}
+#vehBookingModal .pay-head{background:#fff;padding:18px 22px;position:sticky;top:0;z-index:5}
+.vbm-sum{margin:20px 22px 0;border:1px solid #E2DFD6;border-radius:14px;overflow:hidden}
+.vbm-car{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px}
+.vbm-thumb{width:104px;height:66px;flex:none;background:#F1F0EA;border-radius:9px;overflow:hidden}
+.vbm-thumb img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.vbm-car strong{display:block;font-size:17px;font-weight:700;line-height:1.3}
+.vbm-svc{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:#EEF3F1;font-size:14px;font-weight:600}
+.vbm-svc strong{white-space:nowrap;font-size:16px;font-weight:700}
+#vehBookingModal .pay-body{padding:20px 22px 24px;gap:18px}
+#vehBookingModal .form-grp label{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+#vehBookingModal .form-grp input,#vehBookingModal .form-grp select{height:46px;border:1px solid #D3D0C5;border-radius:10px;background:#fff}
+#vehBookingModal .form-grp input:focus,#vehBookingModal .form-grp select:focus{border-color:var(--accent-teal);box-shadow:0 0 0 3px rgba(31,74,71,.12)}
+#vehBookingModal .pay-method-opt{border:1px solid #D3D0C5;border-radius:10px;background:#fff;font-weight:600}
+#vehBookingModal .pay-method-opt.selected{border-color:var(--accent-teal);background:#EEF3F1;box-shadow:inset 0 0 0 1px var(--accent-teal)}
+#vehBookingModal .pay-methods{grid-template-columns:repeat(3,1fr);gap:8px}
+#vehBookingModal #btnToggleCalModal{height:46px!important;border:1px solid #D3D0C5;border-radius:10px}
+#vehBookingModal .pay-info{background:none;border:none;padding:0;font-size:13px;color:var(--mute)}
+#vehBookingModal .btn-submit-pay{border-radius:10px;font-size:15.5px;font-weight:700;box-shadow:none}
+.vbm-total{border-top:1px solid #E2DFD6;padding-top:16px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.vbm-total > div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;color:var(--mute)}
+.vbm-total span:last-child{white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.vbm-total .vbm-grand{color:var(--ink);font-size:16px;font-weight:700;padding-top:4px}
+.vbm-grand strong{white-space:nowrap;font-size:24px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 
 /* =========================================================
 /* =========================================================
@@ -2470,8 +2499,8 @@ body.no-scroll{overflow:hidden}
 }
 .car-img-wrap .ph svg{width:48px;height:48px;stroke:#A6A59D;opacity:.4}
 .car-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;background:#fff;transition:transform .5s var(--ease)}
-.car .car-photo{padding:0}
-.car:hover .car-photo{transform:scale(1.04)}
+.car .car-photo{padding:0;object-position:bottom;background:none;mix-blend-mode:multiply}
+.car .ph{display:none}
 .btn-ghost{
   height:44px;padding:0 14px;border-radius:var(--radius-sm);
   border:1.5px solid #CFCBC0;background:#fff;color:var(--ink);
@@ -3444,34 +3473,25 @@ body.no-scroll{overflow:hidden}
 
 <!-- TRANSPORT WITH DRIVER BOOKING MODAL -->
 <div class="modal-overlay" id="vehBookingModal" role="dialog" aria-modal="true" aria-labelledby="vbmTitle">
-  <div class="pay-card" style="max-width:560px">
-    <div class="pay-head" style="background:#F4F6F4">
+  <div class="pay-card">
+    <div class="pay-head">
       <div>
         <h3 id="vbmTitle" style="color:var(--deep)">Book Transport With Driver</h3>
-        <p class="mute sm" style="margin-top:2px">Private chauffeured car • 100% full payment required</p>
+        <p class="mute sm" style="margin-top:2px">Driver and fuel included</p>
       </div>
       <button class="close-btn" id="btnCloseVehModal" type="button" aria-label="Close">&times;</button>
     </div>
     
-    <!-- Vehicle Summary Preview Card -->
-    <div style="padding:14px 20px;background:#F9FBF9;border-bottom:1px solid #E5E8E5;display:flex;align-items:center;gap:14px">
-      <div style="width:72px;height:52px;border-radius:6px;overflow:hidden;background:#fff;border:1px solid #E0E4E0;flex:none;display:flex;align-items:center;justify-content:center">
-        <img id="vbmCarImg" src="" alt="Vehicle" style="width:100%;height:100%;object-fit:cover">
+    <!-- Chosen vehicle type and service -->
+    <div class="vbm-sum">
+      <div class="vbm-car">
+        <div class="vbm-thumb"><img id="vbmCarImg" src="" alt="Vehicle"></div>
+        <div><strong id="vbmCarName"></strong><span id="vbmCarMeta" class="sm mute"></span></div>
       </div>
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <strong id="vbmCarName" style="font-size:16px;color:#111"></strong>
-          <span style="font-size:10.5px;font-weight:800;background:#E8F5E9;color:#1B5E20;padding:2px 6px;border-radius:4px;border:1px solid #C8E6C9">With Driver</span>
-        </div>
-        <div id="vbmCarMeta" class="sm mute" style="margin-top:2px;font-size:11.5px"></div>
-      </div>
-      <div style="text-align:right;flex:none">
-        <span class="sm mute" style="font-size:11px;display:block" id="vbmRateLabel">Rate</span>
-        <strong id="vbmDailyRate" style="font-size:16px;color:var(--accent-teal)">RM 0</strong>
-      </div>
+      <div class="vbm-svc"><span id="vbmRateLabel"></span><strong id="vbmDailyRate"></strong></div>
     </div>
 
-    <form class="pay-body" id="vehBookForm" novalidate style="padding:20px">
+    <form class="pay-body" id="vehBookForm" novalidate>
       <!-- Customer Information -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
         <div class="form-grp">
@@ -3522,8 +3542,6 @@ body.no-scroll{overflow:hidden}
         </div>
       </div>
 
-      <p class="sm mute" id="vbmRouteNote"></p>
-
       <!-- Pickup Time & Number of Trips / Days -->
       <div class="veh-time-days-grid">
         <div class="form-grp">
@@ -3539,24 +3557,7 @@ body.no-scroll{overflow:hidden}
       <div class="form-grp">
         <label for="vbmNotes">Pickup Location &amp; Special Requests (optional)</label>
         <input type="text" id="vbmNotes" placeholder="e.g. Langkawi Airport flight AK6324 or Kuah Jetty at 10 AM">
-      </div>
-
-      <!-- Live Price Calculation Box (100% Full Payment) -->
-      <div style="background:#FFFDEB;border:1.5px solid #EADB92;padding:14px 16px;border-radius:8px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-          <span style="font-size:11px;color:#6B5200;font-weight:800;letter-spacing:.04em">100% FULL PAYMENT REQUIRED</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px">
-          <div>
-            <span id="vbmCalcDesc" style="font-size:13px;color:#555">RM 0 × 1</span>
-            <div style="font-size:11.5px;color:#7A6004;margin-top:2px">Includes chauffeured driver service &amp; fuel</div>
-          </div>
-          <strong id="vbmTotalPrice" style="white-space:nowrap;flex:none;margin-left:12px;font-size:26px;color:#111;font-weight:900">RM 0</strong>
-        </div>
-        <div id="vbmFeeRow" style="display:none;justify-content:space-between;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed #EADB92;font-size:12px;color:#6B5200">
-          <span>Online Processing Fee (3% + RM 1.00):</span>
-          <strong id="vbmFeeAmount" style="white-space:nowrap;margin-left:12px">+RM 0.00</strong>
-        </div>
+        <span class="sm mute" id="vbmRouteNote"></span>
       </div>
 
       <!-- Payment Method Selection -->
@@ -3579,9 +3580,15 @@ body.no-scroll{overflow:hidden}
       </div>
 
       <div class="pay-info" id="vbmPayInfo">Instant &amp; secure online banking. Supports Maybank2u, CIMB Clicks, Public Bank, RHB, Bank Islam &amp; all Malaysian FPX banks.</div>
+      <!-- Live price breakdown (100% full payment) -->
+      <div class="vbm-total">
+        <div><span id="vbmCalcDesc"></span><span id="vbmSubtotal"></span></div>
+        <div id="vbmFeeRow"><span>Online processing fee (3% + RM 1.00)</span><span id="vbmFeeAmount"></span></div>
+        <div class="vbm-grand"><span>Total, full payment</span><strong id="vbmTotalPrice"></strong></div>
+      </div>
       <div class="pay-err" id="vbmErr" role="alert"></div>
 
-      <button class="btn-submit-pay" id="btnSubmitVehBooking" type="submit">🔒 Pay with FPX Online Banking • RM 0</button>
+      <button class="btn-submit-pay" id="btnSubmitVehBooking" type="submit">Pay</button>
     </form>
   </div>
 </div>
@@ -3805,13 +3812,13 @@ body.no-scroll{overflow:hidden}
   // Rates are in RM, driver included, the same for every date. Photos go in images/cars/<file>.
   // =========================================================
   var vehicles = [
-    { id:'t_sedan', file:'vios.jpg', fb:'images/car_sedan.jpg', name:'Sedan / Small Car', pax:'1–4 pax',
+    { id:'t_sedan', file:'type-sedan.jpg', fb:'images/car_sedan.jpg', name:'Sedan / Small Car', pax:'1–4 pax',
       models:['Toyota Vios','Nissan Almera','Honda City','Perodua Bezza'], rates:{ transfer:70, half:150, full:250, extra:35 } },
-    { id:'t_mpv', file:'avanza.jpg', fb:'images/car_mpv.jpg', name:'Medium MPV', pax:'5–6 pax',
+    { id:'t_mpv', file:'type-medium-mpv.jpg', fb:'images/car_mpv.jpg', name:'Medium MPV', pax:'5–6 pax',
       models:['Toyota Innova','Toyota Veloz','Toyota Avanza','Perodua New Alza'], rates:{ transfer:90, half:200, full:300, extra:40 } },
-    { id:'t_mpvvan', file:'innova-zenix.jpg', fb:'images/car_mpv.jpg', name:'MPV / Van', pax:'7–8 pax',
+    { id:'t_mpvvan', file:'type-mpv-van.jpg', fb:'images/car_mpv.jpg', name:'MPV / Van', pax:'7–8 pax',
       models:['Toyota Innova Zenix','Hyundai Starex','Nissan Urvan','Toyota Hiace'], rates:{ transfer:120, half:250, full:350, extra:45 } },
-    { id:'t_van', file:'van-14-seater.jpg', fb:'images/car_mpv.jpg', name:'Van', pax:'9–12 pax',
+    { id:'t_van', file:'type-van.jpg', fb:'images/car_mpv.jpg', name:'Van', pax:'9–12 pax',
       models:['Toyota New Hiace','Nissan Urvan','CAM Placer'], rates:{ transfer:150, half:300, full:450, extra:50 } }
   ];
   vehicles.forEach(function(v){ v.img = 'images/cars/' + v.file; });
@@ -4057,7 +4064,7 @@ body.no-scroll{overflow:hidden}
   function carRate(v, svc, group, checked){
     return '<label class="car-rate"><input type="radio" name="' + group + '-' + v.id + '" value="' + svc.id + '"' + (checked ? ' checked' : '') + '>' +
       '<span class="car-rate-name">' + svc.label + '<small>' + svc.hint + '</small></span>' +
-      '<b><small>RM</small>' + v.rates[svc.id] + '</b></label>';
+      '<b>RM ' + v.rates[svc.id] + '</b></label>';
   }
   // The service ticked on the card that contains el
   function cardService(el){
@@ -4070,13 +4077,13 @@ body.no-scroll{overflow:hidden}
       '<div class="car-img-wrap">' + carPhoto(v) + '<span class="car-pax">' + v.pax + '</span></div>' +
       '<div class="car-body">' +
         '<h3>' + esc(v.name) + '</h3>' +
-        '<p class="car-sub">' + v.models.map(esc).join(' &middot; ') + '</p>' +
+        '<p class="car-sub">' + v.models.map(esc).join(', ') + '</p>' +
         '<div class="car-rates" role="radiogroup" aria-label="' + esc(v.name) + ' service">' +
           services.map(function(x, i){ return carRate(v, x, group, i === 0); }).join('') +
         '</div>' +
         '<div class="car-foot">' +
-          '<button class="car-more" type="button" data-detail="veh:' + v.id + '" aria-label="' + T('Butiran','Details') + ': ' + esc(v.name) + '">' + T('Butiran','Details') + '</button>' +
           '<span class="car-extra">' + T('Jam tambahan','Extra hour') + ' <b>RM ' + v.rates.extra + '</b></span>' +
+          '<button class="car-more" type="button" data-detail="veh:' + v.id + '" aria-label="' + T('Butiran','Details') + ': ' + esc(v.name) + '">' + T('Butiran','Details') + '</button>' +
         '</div>' +
         '<button class="car-reserve" type="button" data-bookveh="' + v.id + '" data-vehname="' + esc(v.name) + '" aria-label="Reserve ' + services[0].label + ': ' + esc(v.name) + '">Reserve ' + services[0].label + '</button>' +
       '</div></article>';
@@ -4833,34 +4840,24 @@ body.no-scroll{overflow:hidden}
     var fee = isOnline ? calcProcessingFee(subtotal) : 0;
     var grandTotal = Math.round((subtotal + fee) * 100) / 100;
 
-    $('vbmRateLabel').textContent = svc.label + ' (' + svc.hint + ')';
+    $('vbmRateLabel').textContent = svc.label + ', ' + svc.hint.toLowerCase();
     $('vbmDailyRate').textContent = 'RM ' + rate;
-    $('vbmCalcDesc').textContent = svc.label + ': RM ' + rate + ' × ' + qtyText(svc, days);
+    $('vbmCalcDesc').textContent = svc.label + ' × ' + qtyText(svc, days).toLowerCase();
+    $('vbmSubtotal').textContent = 'RM ' + subtotal.toFixed(2);
 
     var feeRow = $('vbmFeeRow'), feeEl = $('vbmFeeAmount');
     if(feeRow && feeEl){
       if(isOnline && fee > 0){
         feeRow.style.display = 'flex';
-        feeEl.textContent = '+RM ' + fee.toFixed(2);
+        feeEl.textContent = 'RM ' + fee.toFixed(2);
       } else {
         feeRow.style.display = 'none';
       }
     }
 
-    $('vbmTotalPrice').textContent = 'RM ' + (isOnline && fee > 0 ? grandTotal.toFixed(2) : subtotal);
+    $('vbmTotalPrice').textContent = 'RM ' + grandTotal.toFixed(2);
 
-    var btn = $('btnSubmitVehBooking');
-    if(btn){
-      if(vehPayMethod === 'FPX Online Banking'){
-        btn.innerHTML = '🔒 Pay with FPX Online Banking • RM ' + grandTotal.toFixed(2);
-      } else if(vehPayMethod === 'Debit / Credit Card'){
-        btn.innerHTML = '🔒 Pay with Card • RM ' + grandTotal.toFixed(2);
-      } else if(vehPayMethod === 'Apple Pay / Google Pay'){
-        btn.innerHTML = '🔒 Pay with Apple / Google Pay • RM ' + grandTotal.toFixed(2);
-      } else {
-        btn.innerHTML = '🔒 Pay with Card • RM ' + grandTotal.toFixed(2);
-      }
-    }
+    $('btnSubmitVehBooking').textContent = 'Pay RM ' + grandTotal.toFixed(2);
   }
 
   $('btnCloseVehModal').addEventListener('click', closeVehBooking);
