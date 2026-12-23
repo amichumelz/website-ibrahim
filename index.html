@@ -678,13 +678,24 @@ i{font-style:normal}
 .coll-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin:clamp(56px,7vw,92px) 0 24px}
 .coll-head h2{font-size:clamp(26px,2.8vw,34px);font-weight:700}
 
-.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 20px;padding-top:36px}
 @media (max-width:1180px){.cars{grid-template-columns:1fr 1fr}}
-.car{display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:18px;border:1px solid #E8E6DF;box-shadow:0 1px 2px rgba(18,30,28,.04);transition:box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.car{display:flex;flex-direction:column;background:#fff;border-radius:18px;border:1px solid #E8E6DF;box-shadow:0 1px 2px rgba(18,30,28,.04);transition:box-shadow .3s var(--ease),border-color .3s var(--ease)}
 .car:hover{border-color:#D6D3C8;box-shadow:0 14px 34px -12px rgba(18,30,28,.18)}
 .car-img-wrap{overflow:hidden;position:relative;background:#fff}
-.car .car-img-wrap{aspect-ratio:3/2;background:#F1F0EA}
-.car-pax{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:var(--deep);font-size:12px;font-weight:700;line-height:1;padding:7px 11px;border-radius:999px;box-shadow:0 1px 4px rgba(18,30,28,.1)}
+.car .car-img-wrap{aspect-ratio:2/1;overflow:visible;background:none}
+/* Studio stage: backdrop, ground shadow and the cut-out car are separate layers.
+   --mx/--my (-1 to 1) shift them by different amounts to give depth. */
+.car-stage{position:absolute;inset:0;perspective:900px;--mx:0;--my:0}
+.car-stage-bg{position:absolute;inset:0;border-radius:17px 17px 0 0;overflow:hidden;background:
+  radial-gradient(60% 75% at calc(50% + var(--mx)*12%) 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),
+  linear-gradient(#D3D8D2 0,#C3CAC4 63%,#DFE2DC 67%,#F4F4F0 100%)}
+.car-stage img{position:absolute;left:-3%;bottom:0;width:106%;max-width:none;height:auto;aspect-ratio:1200/780;pointer-events:none;transition:transform .35s var(--ease)}
+.car-stage .car-shade{transform:translate3d(calc(var(--mx)*-3px),0,0)}
+.car-stage .car-cut{transform-origin:50% 88%;transform:translate3d(calc(var(--mx)*9px),calc(var(--my)*3px),0) rotateY(calc(var(--mx)*7deg)) rotateX(calc(var(--my)*-3deg))}
+@media (hover:hover){.car:hover .car-cut{transform:translate3d(calc(var(--mx)*9px),calc(var(--my)*3px - 3px),0) rotateY(calc(var(--mx)*7deg)) rotateX(calc(var(--my)*-3deg)) scale(1.045)}}
+.car-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.car-pax{flex:none;white-space:nowrap;background:#EDF1EF;color:var(--accent-teal);font-size:12px;font-weight:700;line-height:1;padding:7px 10px;border-radius:999px}
 .car-body{flex:1;display:flex;flex-direction:column;padding:18px 18px 20px}
 .car h3{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 .car-sub{margin:5px 0 16px;color:var(--mute);font-size:13px;line-height:1.5;text-wrap:pretty}
@@ -2383,7 +2394,7 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
   .perk-card{padding:16px 10px}
   .perk-card h3{font-size:14px}
   .perk-card p{font-size:12.5px}
-  .cars{grid-template-columns:1fr;gap:16px}
+  .cars{grid-template-columns:1fr;gap:56px}
 
   /* Kereta Categories - Clean 2x2 Grid so all packages fit without being cut off */
   .cats-row{
@@ -2441,7 +2452,7 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal,.reveal-stagger>*, .act, .car, .home-feat, .home-sm{transition:none!important;opacity:1!important;transform:none!important}
+  .reveal,.reveal-stagger>*, .act, .car, .car-stage img, .home-feat, .home-sm{transition:none!important;opacity:1!important;transform:none!important}
 }
 
 /* =========================================================
@@ -2499,8 +2510,6 @@ body.no-scroll{overflow:hidden}
 }
 .car-img-wrap .ph svg{width:48px;height:48px;stroke:#A6A59D;opacity:.4}
 .car-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;background:#fff;transition:transform .5s var(--ease)}
-.car .car-photo{padding:0;object-position:bottom;background:none;mix-blend-mode:multiply}
-.car .ph{display:none}
 .btn-ghost{
   height:44px;padding:0 14px;border-radius:var(--radius-sm);
   border:1.5px solid #CFCBC0;background:#fff;color:var(--ink);
@@ -2517,6 +2526,8 @@ body.no-scroll{overflow:hidden}
   border-radius:var(--radius-lg) var(--radius-lg) 0 0;
 }
 .dt-hero .car-img-wrap{height:100%;border-radius:0;background:#fff}
+.dt-hero .car-stage-bg{border-radius:0}
+.dt-hero .car-stage img{left:54%;width:auto;height:100%;translate:-50% 0}
 .dt-hero .close-btn{position:absolute;top:14px;right:14px;z-index:3;background:rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .dt-hero .pill{position:absolute;left:16px;bottom:16px;z-index:3}
 .dt-body{padding:22px 24px 8px;display:flex;flex-direction:column;gap:20px}
@@ -3812,13 +3823,13 @@ body.no-scroll{overflow:hidden}
   // Rates are in RM, driver included, the same for every date. Photos go in images/cars/<file>.
   // =========================================================
   var vehicles = [
-    { id:'t_sedan', file:'type-sedan.jpg', fb:'images/car_sedan.jpg', name:'Sedan / Small Car', pax:'1–4 pax',
+    { id:'t_sedan', file:'type-sedan.jpg', cut:'sedan', fb:'images/car_sedan.jpg', name:'Sedan / Small Car', pax:'1–4 pax',
       models:['Toyota Vios','Nissan Almera','Honda City','Perodua Bezza'], rates:{ transfer:70, half:150, full:250, extra:35 } },
-    { id:'t_mpv', file:'type-medium-mpv.jpg', fb:'images/car_mpv.jpg', name:'Medium MPV', pax:'5–6 pax',
+    { id:'t_mpv', file:'type-medium-mpv.jpg', cut:'medium-mpv', fb:'images/car_mpv.jpg', name:'Medium MPV', pax:'5–6 pax',
       models:['Toyota Innova','Toyota Veloz','Toyota Avanza','Perodua New Alza'], rates:{ transfer:90, half:200, full:300, extra:40 } },
-    { id:'t_mpvvan', file:'type-mpv-van.jpg', fb:'images/car_mpv.jpg', name:'MPV / Van', pax:'7–8 pax',
+    { id:'t_mpvvan', file:'type-mpv-van.jpg', cut:'mpv-van', fb:'images/car_mpv.jpg', name:'MPV / Van', pax:'7–8 pax',
       models:['Toyota Innova Zenix','Hyundai Starex','Nissan Urvan','Toyota Hiace'], rates:{ transfer:120, half:250, full:350, extra:45 } },
-    { id:'t_van', file:'type-van.jpg', fb:'images/car_mpv.jpg', name:'Van', pax:'9–12 pax',
+    { id:'t_van', file:'type-van.jpg', cut:'van', fb:'images/car_mpv.jpg', name:'Van', pax:'9–12 pax',
       models:['Toyota New Hiace','Nissan Urvan','CAM Placer'], rates:{ transfer:150, half:300, full:450, extra:50 } }
   ];
   vehicles.forEach(function(v){ v.img = 'images/cars/' + v.file; });
@@ -4057,9 +4068,46 @@ body.no-scroll{overflow:hidden}
   // =========================================================
   // RENDER: VEHICLES
   // =========================================================
+  // The cut-out car over its own shadow; falls back to the plain photo if the cut-out fails to load
   function carPhoto(v){
-    return '<div class="ph" aria-hidden="true"><svg aria-hidden="true"><use href="#i-car"/></svg></div>' +
-      '<img class="car-photo" src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fb + '\'">';
+    return '<div class="car-stage"><div class="car-stage-bg"></div>' +
+      '<img class="car-shade" src="images/cars/shade-' + v.cut + '.webp" alt="" width="1200" height="780" loading="lazy" onerror="this.remove()">' +
+      '<img class="car-cut" src="images/cars/cut-' + v.cut + '.webp" alt="' + esc(v.name) + '" width="1200" height="780" loading="lazy" onerror="this.onerror=null;this.className=\'car-photo\';this.src=\'' + v.img + '\'"></div>';
+  }
+  // Depth effect: the car follows the pointer, or the scroll position on touch screens
+  function setDepth(stage, x, y){
+    stage.style.setProperty('--mx', Math.max(-1, Math.min(1, x)).toFixed(3));
+    stage.style.setProperty('--my', Math.max(-1, Math.min(1, y)).toFixed(3));
+  }
+  function initCarDepth(){
+    if(!window.matchMedia || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if(matchMedia('(hover:hover)').matches){
+      ['homeCars','carsContainer'].forEach(function(id){
+        $(id).addEventListener('pointermove', function(e){
+          var card = e.target.closest('.car');
+          if(!card) return;
+          var b = card.getBoundingClientRect();
+          setDepth(card.querySelector('.car-stage'), (e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1);
+        });
+        $(id).addEventListener('pointerout', function(e){
+          var card = e.target.closest('.car');
+          if(card && !card.contains(e.relatedTarget)) setDepth(card.querySelector('.car-stage'), 0, 0);
+        });
+      });
+      return;
+    }
+    var queued = false;
+    function onScroll(){
+      queued = false;
+      document.querySelectorAll('.cars .car-stage').forEach(function(stage){
+        var b = stage.getBoundingClientRect();
+        if(!b.height || b.bottom < 0 || b.top > innerHeight) return;
+        setDepth(stage, (b.top + b.height / 2) / innerHeight * 2 - 1, 0);
+      });
+    }
+    window.addEventListener('scroll', function(){
+      if(!queued){ queued = true; requestAnimationFrame(onScroll); }
+    }, { passive:true });
   }
   function carRate(v, svc, group, checked){
     return '<label class="car-rate"><input type="radio" name="' + group + '-' + v.id + '" value="' + svc.id + '"' + (checked ? ' checked' : '') + '>' +
@@ -4074,9 +4122,9 @@ body.no-scroll{overflow:hidden}
   // group keeps the radio names of the home and transport page copies apart
   function carCard(v, group){
     return '<article class="car">' +
-      '<div class="car-img-wrap">' + carPhoto(v) + '<span class="car-pax">' + v.pax + '</span></div>' +
+      '<div class="car-img-wrap">' + carPhoto(v) + '</div>' +
       '<div class="car-body">' +
-        '<h3>' + esc(v.name) + '</h3>' +
+        '<div class="car-head"><h3>' + esc(v.name) + '</h3><span class="car-pax">' + v.pax + '</span></div>' +
         '<p class="car-sub">' + v.models.map(esc).join(', ') + '</p>' +
         '<div class="car-rates" role="radiogroup" aria-label="' + esc(v.name) + ' service">' +
           services.map(function(x, i){ return carRate(v, x, group, i === 0); }).join('') +
@@ -5380,6 +5428,7 @@ body.no-scroll{overflow:hidden}
     $('promoInput').placeholder = 'PROMO CODE';
     initBookingCalendar();
     renderActs(); renderVehicles(); renderHotels(); updateCartUI();
+    initCarDepth();
     if(actD) renderActDetail();
     if(detail){ var k = detail.kindId.split(':'), keep = { opt:detail.opt, qty:detail.qty }; detail = buildDetail(k[0], k[1]); detail.kindId = k.join(':'); detail.opt = keep.opt; detail.qty = keep.qty; renderDetail(); }
     try { localStorage.setItem('ihe_lang', 'en'); } catch(e){}
