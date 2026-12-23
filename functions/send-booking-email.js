@@ -40,7 +40,9 @@ export async function onRequestPost(context) {
     const vehName = bookingDetails.vehName || 'Tour / Transport Service';
     const pickupDate = bookingDetails.date || bookingDetails.dates || '-';
     const pickupTime = bookingDetails.time || '10:00';
-    const duration = (bookingDetails.days || 1) + (bookingDetails.days == 1 ? ' Day' : ' Days');
+    const duration = bookingDetails.duration
+      ? (bookingDetails.service ? bookingDetails.service + ', ' : '') + bookingDetails.duration
+      : (bookingDetails.days || 1) + (bookingDetails.days == 1 ? ' Day' : ' Days');
     const notes = bookingDetails.notes || 'None';
     const rateType = bookingDetails.rateType || 'Standard Rate';
     const subtotal = bookingDetails.subtotal != null ? bookingDetails.subtotal : totalPaid;
