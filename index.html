@@ -688,12 +688,16 @@ i{font-style:normal}
 .car-body{flex:1;display:flex;flex-direction:column;padding:20px}
 .car h3{font-size:19px;font-weight:700;line-height:1.3}
 .car-sub{margin:4px 0 16px;line-height:1.5;color:var(--mute);font-size:13px}
-.car-rates{margin:auto 0 0;padding:0}
-.car-rate{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #E2DFD6}
-.car-rate dt{font-size:14.5px;font-weight:600;line-height:1.35}
-.car-rate dt small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
-.car-rate dd{margin:0;white-space:nowrap;font-size:20px;font-weight:800;line-height:1;color:var(--accent-teal);font-variant-numeric:tabular-nums}
-.car-rate dd small{font-size:13px;font-weight:600;color:var(--mute);margin-right:4px}
+.car-rates{margin:auto 0 0;display:flex;flex-direction:column;gap:8px}
+.car-rate{position:relative;display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:2px solid #E2DFD6;border-radius:var(--radius-sm);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.car-rate:hover{border-color:#B9B5A8}
+.car-rate:has(input:checked){border-color:var(--deep);background:#FFFBEA}
+.car-rate:has(input:focus-visible){outline:2px solid var(--accent-teal);outline-offset:2px}
+.car-rate input{accent-color:var(--deep);width:16px;height:16px;flex:none;margin:0}
+.car-rate-name{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.3}
+.car-rate-name small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.car-rate b{white-space:nowrap;font-size:18px;font-weight:800;line-height:1;color:var(--accent-teal);font-variant-numeric:tabular-nums}
+.car-rate b small{font-size:12px;font-weight:600;color:var(--mute);margin-right:3px}
 .car-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .car-extra{font-size:13px;color:var(--mute)}
 .car-extra b{color:var(--accent-teal);font-weight:800;margin-left:4px}
@@ -1092,6 +1096,8 @@ i{font-style:normal}
   background:#FAF9F5;
 }
 .price-table .col-model{font-weight:800;color:var(--ink)}
+.price-table .rate-btn{min-height:36px;padding:0 10px;margin-left:-10px;border:1.5px solid #CFCBC0;border-radius:var(--radius-sm);background:#fff;color:var(--accent-teal);font-size:inherit;font-weight:700;white-space:nowrap}
+.price-table .rate-btn:hover{border-color:var(--deep);background:#FFFBEA}
 .price-table .col-rate{color:var(--accent-teal);font-weight:700;white-space:nowrap}
 
 /* Hotel Grid & Cards */
@@ -2851,7 +2857,7 @@ body.no-scroll{overflow:hidden}
 <div class="coll-head" id="koleksi" style="margin-top:clamp(28px,4vw,44px)">
   <div>
     <h2>Our Chauffeured Transport Fleet</h2>
-    <p class="mute sm" style="margin-top:2px">Choose a vehicle type for your group size and we assign the car. 100% full payment required upon booking.</p>
+    <p class="mute sm" style="margin-top:2px">Choose a vehicle type, tap the service you need, then reserve. We assign the car. 100% full payment required upon booking.</p>
   </div>
   <button class="btn-sun" type="button" id="btnShowTableTop" style="height:42px;font-size:13.5px;padding:0 18px">Compare All Prices</button>
 </div>
@@ -2862,7 +2868,7 @@ body.no-scroll{overflow:hidden}
   <div style="padding:16px 20px;background:#172B28;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px">
     <div>
       <h3 style="font-size:17px;font-weight:700">Transport With Driver Price List — AFNAN LANGKAWI TOUR &amp; TRANSPORT WITH DRIVER</h3>
-      <p class="sm" style="color:var(--sun);margin-top:2px">Airport transfer is one way. Half-day tours are 4 hours and full-day tours 8 hours, driver included.</p>
+      <p class="sm" style="color:var(--sun);margin-top:2px">Tap a price to book. Airport transfer is one way, driver included in all rates.</p>
     </div>
     <button class="close-btn" id="btnClosePriceTable" type="button" style="color:#fff;background:rgba(255,255,255,0.15);flex:none" aria-label="Close table">&times;</button>
   </div>
@@ -3516,11 +3522,7 @@ body.no-scroll{overflow:hidden}
         </div>
       </div>
 
-      <div class="form-grp">
-        <label for="vbmService">Service *</label>
-        <select id="vbmService"></select>
-        <span class="sm mute" id="vbmRouteNote" style="display:block;margin-top:6px"></span>
-      </div>
+      <p class="sm mute" id="vbmRouteNote"></p>
 
       <!-- Pickup Time & Number of Trips / Days -->
       <div class="veh-time-days-grid">
@@ -3549,11 +3551,11 @@ body.no-scroll{overflow:hidden}
             <span id="vbmCalcDesc" style="font-size:13px;color:#555">RM 0 × 1</span>
             <div style="font-size:11.5px;color:#7A6004;margin-top:2px">Includes chauffeured driver service &amp; fuel</div>
           </div>
-          <strong id="vbmTotalPrice" style="font-size:26px;color:#111;font-weight:900">RM 0</strong>
+          <strong id="vbmTotalPrice" style="white-space:nowrap;flex:none;margin-left:12px;font-size:26px;color:#111;font-weight:900">RM 0</strong>
         </div>
         <div id="vbmFeeRow" style="display:none;justify-content:space-between;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed #EADB92;font-size:12px;color:#6B5200">
           <span>Online Processing Fee (3% + RM 1.00):</span>
-          <strong id="vbmFeeAmount">+RM 0.00</strong>
+          <strong id="vbmFeeAmount" style="white-space:nowrap;margin-left:12px">+RM 0.00</strong>
         </div>
       </div>
 
@@ -4052,39 +4054,47 @@ body.no-scroll{overflow:hidden}
     return '<div class="ph" aria-hidden="true"><svg aria-hidden="true"><use href="#i-car"/></svg></div>' +
       '<img class="car-photo" src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fb + '\'">';
   }
-  function carRate(svc, price){
-    return '<div class="car-rate"><dt>' + svc.label + '<small>' + svc.hint + '</small></dt>' +
-      '<dd><small>RM</small>' + price + '</dd></div>';
+  function carRate(v, svc, group, checked){
+    return '<label class="car-rate"><input type="radio" name="' + group + '-' + v.id + '" value="' + svc.id + '"' + (checked ? ' checked' : '') + '>' +
+      '<span class="car-rate-name">' + svc.label + '<small>' + svc.hint + '</small></span>' +
+      '<b><small>RM</small>' + v.rates[svc.id] + '</b></label>';
   }
-  function carCard(v){
+  // The service ticked on the card that contains el
+  function cardService(el){
+    var card = el.closest('.car'), pick = card && card.querySelector('.car-rate input:checked');
+    return pick ? pick.value : services[0].id;
+  }
+  // group keeps the radio names of the home and transport page copies apart
+  function carCard(v, group){
     return '<article class="car">' +
       '<div class="car-img-wrap">' + carPhoto(v) + '<span class="car-pax">' + v.pax + '</span></div>' +
       '<div class="car-body">' +
         '<h3>' + esc(v.name) + '</h3>' +
         '<p class="car-sub">' + v.models.map(esc).join(' &middot; ') + '</p>' +
-        '<dl class="car-rates">' +
-          services.map(function(x){ return carRate(x, v.rates[x.id]); }).join('') +
-        '</dl>' +
+        '<div class="car-rates" role="radiogroup" aria-label="' + esc(v.name) + ' service">' +
+          services.map(function(x, i){ return carRate(v, x, group, i === 0); }).join('') +
+        '</div>' +
         '<div class="car-foot">' +
           '<button class="car-more" type="button" data-detail="veh:' + v.id + '" aria-label="' + T('Butiran','Details') + ': ' + esc(v.name) + '">' + T('Butiran','Details') + '</button>' +
           '<span class="car-extra">' + T('Jam tambahan','Extra hour') + ' <b>RM ' + v.rates.extra + '</b></span>' +
         '</div>' +
-        '<button class="car-reserve" type="button" data-bookveh="' + v.id + '" aria-label="' + T('Tempah','Reserve') + ': ' + esc(v.name) + '">' + T('Tempah','Reserve') + '</button>' +
+        '<button class="car-reserve" type="button" data-bookveh="' + v.id + '" data-vehname="' + esc(v.name) + '" aria-label="Reserve ' + services[0].label + ': ' + esc(v.name) + '">Reserve ' + services[0].label + '</button>' +
       '</div></article>';
   }
   function renderVehicles(){
-    $('homeCars').innerHTML = $('carsContainer').innerHTML = vehicles.map(carCard).join('');
+    $('homeCars').innerHTML = vehicles.map(function(v){ return carCard(v, 'home'); }).join('');
+    $('carsContainer').innerHTML = vehicles.map(function(v){ return carCard(v, 'fleet'); }).join('');
 
     $('priceTableBody').innerHTML = vehicles.map(function(v, i){
-      function cell(id){ return '<td class="col-rate">RM ' + v.rates[id] + '</td>'; }
+      function cell(x){
+        return '<td><button class="rate-btn" type="button" data-bookveh="' + v.id + '" data-svc="' + x.id + '" aria-label="Book ' + esc(v.name) + ', ' + x.label + '">RM ' + v.rates[x.id] + '</button></td>';
+      }
       return '<tr><td style="font-weight:700;color:var(--mute)">' + (i + 1) + '</td>' +
         '<td class="col-model">' + esc(v.name) + '</td>' +
         '<td><span class="sm mute">' + v.pax + '</span></td>' +
-        cell('transfer') + cell('half') + cell('full') + cell('extra') +
-        '<td><div style="display:flex;gap:6px">' +
-          '<button class="btn-ghost" type="button" data-detail="veh:' + v.id + '" style="height:34px;font-size:12px">' + T('Butiran','Details') + '</button>' +
-          '<button class="btn-sun" type="button" data-bookveh="' + v.id + '" style="height:34px;font-size:12px;padding:0 12px;white-space:nowrap">' + T('Tempah','Book') + '</button>' +
-        '</div></td></tr>';
+        services.map(cell).join('') +
+        '<td class="col-rate">RM ' + v.rates.extra + '</td>' +
+        '<td><button class="btn-ghost" type="button" data-detail="veh:' + v.id + '" style="height:34px;font-size:12px">' + T('Butiran','Details') + '</button></td></tr>';
     }).join('');
   }
 
@@ -4100,7 +4110,7 @@ body.no-scroll{overflow:hidden}
   function buildDetail(kind, id){
     if(kind === 'veh'){
       var v = byId(vehicles, id); if(!v) return null;
-      var opts = services.map(function(x){ return { label:x.label + ' (' + x.hint + ')', price:v.rates[x.id], unit:'' }; });
+      var opts = services.map(function(x){ return { label:x.label + ' (' + x.hint + ')', price:v.rates[x.id], unit:'', svc:x.id }; });
       var notes = ['Includes an experienced local driver. We assign one of the models above, subject to availability.',
         'Extra hour: RM ' + v.rates.extra + '. Tours include free pickup and dropoff at Kuah Jetty and Langkawi Airport.', ROUTE_NOTE];
       return { kind:kind, title:v.name, category:T('pengangkutan with driver','transport with driver'), img:v.img, veh:v, tag:v.pax, desc:v.models.join(' · '),
@@ -4120,10 +4130,10 @@ body.no-scroll{overflow:hidden}
       '<div class="dt-body">' +
         '<div><h3 id="dtTitle">' + esc(d.title) + '</h3><p class="mute" style="margin-top:6px">' + esc(d.desc) + '</p>' +
           (d.meta.length ? '<div class="dt-meta">' + d.meta.map(function(m){ return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
-        '<div><h4>' + (d.options.length > 1 && !d.veh ? T('Pilih harga','Choose a price') : T('Harga','Price')) + '</h4><div class="dt-opts">' +
+        '<div><h4>' + (d.options.length > 1 ? T('Pilih harga','Choose a price') : T('Harga','Price')) + '</h4><div class="dt-opts">' +
           d.options.map(function(op, i){
-            return '<label class="dt-opt' + (i === d.opt && !d.veh ? ' sel' : '') + '">' +
-              (d.options.length > 1 && !d.veh ? '<input type="radio" name="dtOpt" value="' + i + '"' + (i === d.opt ? ' checked' : '') + '>' : '') +
+            return '<label class="dt-opt' + (i === d.opt ? ' sel' : '') + '">' +
+              (d.options.length > 1 ? '<input type="radio" name="dtOpt" value="' + i + '"' + (i === d.opt ? ' checked' : '') + '>' : '') +
               '<span>' + esc(op.label) + '</span><b>RM ' + op.price + (op.unit ? ' / ' + esc(op.unit) : '') + '</b></label>';
           }).join('') + '</div></div>' +
         d.sections.map(function(s){
@@ -4134,7 +4144,7 @@ body.no-scroll{overflow:hidden}
       '</div>' +
       '<div class="dt-foot">' +
         (d.veh
-          ? '<button class="btn-checkout" type="button" data-bookveh="' + d.veh.id + '" style="flex:1">' + icon('i-car', 18) + ' ' + T('Tempah Pengangkutan','Book Transport') + '</button>'
+          ? '<button class="btn-checkout" type="button" data-bookveh="' + d.veh.id + '" data-svc="' + o.svc + '" style="flex:1">' + icon('i-car', 18) + ' ' + T('Tempah Pengangkutan','Book Transport') + '</button>'
           : '<div class="dt-qty"><span>' + esc(d.qtyLabel) + '</span>' +
               '<button class="qty-btn" type="button" data-dtqty="-1" aria-label="' + T('Kurang','Less') + '">&minus;</button>' +
               '<span class="qty-val" id="dtQty">' + d.qty + '</span>' +
@@ -4257,13 +4267,14 @@ body.no-scroll{overflow:hidden}
     openCart();
   }
   var lastFocus = null;
-  function openDetail(kind, id){
+  function openDetail(kind, id, svcId){
     lastFocus = document.activeElement;
     if(kind === 'act'){
       var a = byId(acts, id); if(!a) return;
       detail = null; actD = { a:a, v:0 }; resetActInputs(); renderActDetail();
     } else {
       var d = buildDetail(kind, id); if(!d) return;
+      if(svcId) d.options.forEach(function(o, i){ if(o.svc === svcId) d.opt = i; });
       actD = null; detail = d; detail.kindId = kind + ':' + id; renderDetail();
     }
     $('detailCard').scrollTop = 0;
@@ -4309,7 +4320,8 @@ body.no-scroll{overflow:hidden}
     if(detail && e.target.name === 'dtOpt'){
       detail.opt = Number(e.target.value);
       this.querySelectorAll('.dt-opt').forEach(function(l, i){ l.classList.toggle('sel', i === detail.opt); });
-      $('dtTotal').textContent = 'RM ' + (detail.options[detail.opt].price * detail.qty);
+      if(detail.veh) $('detailCard').querySelector('[data-bookveh]').dataset.svc = detail.options[detail.opt].svc;
+      else $('dtTotal').textContent = 'RM ' + (detail.options[detail.opt].price * detail.qty);
     }
   });
 
@@ -4679,14 +4691,15 @@ body.no-scroll{overflow:hidden}
   // =========================================================
   // VEHICLE BOOKING MODAL & CALENDAR LOGIC
   // =========================================================
-  var selectedVeh = null;
+  var selectedVeh = null, selectedSvc = null;
   var vehPayMethod = 'FPX Online Banking';
   var vehCalYear = 2026, vehCalMonth = 9, selectedVehDateKey = '';
 
-  function openVehBooking(vehId){
+  function openVehBooking(vehId, svcId){
     var v = byId(vehicles, vehId);
     if(!v) return;
     selectedVeh = v;
+    selectedSvc = byId(services, svcId);
 
     if($('detailModal') && $('detailModal').classList.contains('open')) closeDetail();
 
@@ -4801,11 +4814,9 @@ body.no-scroll{overflow:hidden}
     }
   }
 
-  function selectedService(){ return byId(services, $('vbmService').value); }
-  $('vbmService').innerHTML = services.map(function(x){ return '<option value="' + x.id + '">' + x.label + ' (' + x.hint + ')</option>'; }).join('');
   $('vbmRouteNote').textContent = ROUTE_NOTE;
   function renderVehQty(){
-    var svc = selectedService(), prev = $('vbmDays').value || '1';
+    var svc = selectedSvc, prev = $('vbmDays').value || '1';
     $('vbmDaysLabel').textContent = svc.qtyLabel;
     $('vbmDays').innerHTML = [1,2,3,4,5,6,7,10,14].map(function(n){ return '<option value="' + n + '">' + qtyText(svc, n) + '</option>'; }).join('');
     $('vbmDays').value = prev;
@@ -4813,7 +4824,7 @@ body.no-scroll{overflow:hidden}
 
   function updateVehBookingPrice(){
     if(!selectedVeh) return;
-    var svc = selectedService();
+    var svc = selectedSvc;
     var rate = selectedVeh.rates[svc.id];
 
     var days = Number($('vbmDays').value) || 1;
@@ -4822,7 +4833,7 @@ body.no-scroll{overflow:hidden}
     var fee = isOnline ? calcProcessingFee(subtotal) : 0;
     var grandTotal = Math.round((subtotal + fee) * 100) / 100;
 
-    $('vbmRateLabel').textContent = svc.label;
+    $('vbmRateLabel').textContent = svc.label + ' (' + svc.hint + ')';
     $('vbmDailyRate').textContent = 'RM ' + rate;
     $('vbmCalcDesc').textContent = svc.label + ': RM ' + rate + ' × ' + qtyText(svc, days);
 
@@ -4860,7 +4871,13 @@ body.no-scroll{overflow:hidden}
   $('calPrevModal').addEventListener('click', function(e){ e.stopPropagation(); vehCalNav(-1); });
   $('calNextModal').addEventListener('click', function(e){ e.stopPropagation(); vehCalNav(1); });
   $('vbmDays').addEventListener('change', updateVehBookingPrice);
-  $('vbmService').addEventListener('change', function(){ renderVehQty(); updateVehBookingPrice(); });
+  document.addEventListener('change', function(e){
+    var card = e.target.closest('.car-rate') && e.target.closest('.car');
+    if(!card) return;
+    var btn = card.querySelector('.car-reserve'), label = 'Reserve ' + byId(services, e.target.value).label;
+    btn.textContent = label;
+    btn.setAttribute('aria-label', label + ': ' + btn.dataset.vehname);
+  });
 
   document.querySelectorAll('[data-vbmpay]').forEach(function(opt){
     opt.setAttribute('aria-pressed', opt.classList.contains('selected'));
@@ -4922,7 +4939,7 @@ body.no-scroll{overflow:hidden}
       return;
     }
 
-    var svc = selectedService();
+    var svc = selectedSvc;
     var rate = selectedVeh.rates[svc.id];
     var subtotal = rate * days;
     var isOnline = isOnlineMethod(vehPayMethod);
@@ -5298,8 +5315,8 @@ body.no-scroll{overflow:hidden}
     var el;
     if((el = e.target.closest('[data-open-menu]'))){ openMenu(); return; }
     if((el = e.target.closest('[data-open-cart]'))){ openCart(); return; }
-    if((el = e.target.closest('[data-detail]'))){ var p = el.dataset.detail.split(':'); openDetail(p[0], p[1]); return; }
-    if((el = e.target.closest('[data-bookveh]'))){ openVehBooking(el.dataset.bookveh); return; }
+    if((el = e.target.closest('[data-detail]'))){ var p = el.dataset.detail.split(':'); openDetail(p[0], p[1], el.closest('.car') ? cardService(el) : null); return; }
+    if((el = e.target.closest('[data-bookveh]'))){ openVehBooking(el.dataset.bookveh, el.dataset.svc || cardService(el)); return; }
     if((el = e.target.closest('[data-addveh]'))){ openVehBooking(el.dataset.addveh); return; }
     if((el = e.target.closest('[data-veh-cal-date]')) && !el.disabled){ selectVehCalendarDate(el.dataset.vehCalDate); return; }
     if((el = e.target.closest('[data-pay-cal-date]')) && !el.disabled){ selectPayCalendarDate(el.dataset.payCalDate); return; }
