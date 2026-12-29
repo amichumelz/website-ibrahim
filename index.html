@@ -1736,35 +1736,36 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
   gap:12px;
 }
 .wa-float{
+  position:relative;
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  background:#25D366;
-  color:#fff;
-  padding:12px 20px;
+  gap:11px;
+  padding:7px 20px 7px 7px;
   border-radius:999px;
-  font-weight:700;
-  font-size:14px;
-  box-shadow:0 8px 24px rgba(37,211,102,.45);
-  transition:all .3s var(--ease);
-  position:relative;
+  background:#25D366;
+  color:#06281A;
+  box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 26px rgba(37,211,102,.6);
+  transition:transform .3s var(--ease),background .3s var(--ease);
 }
-.wa-float:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 32px rgba(37,211,102,.6);color:#fff}
-.wa-pulse{
-  position:absolute;
-  top:-2px;
-  right:-2px;
-  width:14px;
-  height:14px;
-  border-radius:50%;
-  background:var(--sun);
-  border:2px solid #fff;
-  animation:waPulse 1.8s infinite;
+.wa-float:hover{transform:translateY(-3px) scale(1.03);background:#3BE07A;color:#06281A}
+/* Glow: two rings that spread out from behind the button */
+.wa-float::before,.wa-float::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:#25D366;animation:waGlow 2.4s ease-out infinite;
 }
-@keyframes waPulse{
-  0%{transform:scale(0.9);opacity:1}
-  70%{transform:scale(2.2);opacity:0}
-  100%{transform:scale(0.9);opacity:0}
+.wa-float::after{animation-delay:1.2s}
+.wa-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:#1DA851;animation:waNudge 4.8s ease-in-out infinite}
+.wa-text{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.wa-text b{font-size:15px;font-weight:800}
+.wa-text small{font-size:12px;font-weight:600}
+@keyframes waGlow{
+  0%{transform:scale(1);opacity:.6}
+  100%{transform:scale(1.18,1.55);opacity:0}
+}
+@keyframes waNudge{
+  0%,84%,100%{transform:rotate(0)}
+  87%,93%{transform:rotate(-13deg)}
+  90%,96%{transform:rotate(13deg)}
 }
 
 .cart-float{
@@ -2443,8 +2444,10 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
 
   /* Floating Actions */
   .floating-actions{bottom:16px;right:16px}
-  .wa-float span{display:none}
-  .wa-float{padding:13px;border-radius:50%}
+  .wa-float{gap:9px;padding:5px 15px 5px 5px}
+  .wa-icon{width:38px;height:38px}
+  .wa-text b{font-size:14px}
+  .wa-text small{font-size:11px}
   .cart-float span.text{display:none}
   .cart-float{padding:13px;border-radius:50%}
 
@@ -2458,6 +2461,7 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .wa-float::before,.wa-float::after,.wa-icon{animation:none}
   .reveal,.reveal-stagger>*, .act, .car, .car-stage img, .home-feat, .home-sm{transition:none!important;opacity:1!important;transform:none!important}
 }
 
@@ -2597,9 +2601,11 @@ body.no-scroll{overflow:hidden}
 @media (max-width:680px){.season-pills{border-radius:18px;width:100%}.season-btn{width:100%}}
 .reveal{will-change:auto}
 .rent-in{max-width:1240px}
+#home-cars .rent-hero{min-height:0;padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(28px,4vw,52px)}
+#home-cars .rent-hero h2{margin:6px 0 12px}
 .home-main{gap:18px}
 .cart-float[hidden]{display:none}
-@media (min-width:981px){.hero-foot{padding-right:160px}}
+@media (min-width:981px){.hero-foot{padding-right:215px}}
 @media (max-width:680px){footer{padding-bottom:96px}.cars{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media (max-width:680px){.acts-page{padding-top:28px!important}}
@@ -2688,6 +2694,7 @@ body.no-scroll{overflow:hidden}
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-menu" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 2h20M0 10h12"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></symbol>
+  <symbol id="i-wa-logo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></symbol>
   <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="#F5C71A" stroke="#F5C71A"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff"/></symbol>
 </svg>
@@ -2760,7 +2767,7 @@ body.no-scroll{overflow:hidden}
     <span>Cart</span>
     <span class="badge cart-total-badge">0</span>
   </button>
-  <a class="btn-line" href="#perkhidmatan">Book Now</a>
+  <a class="btn-line" href="#home-cars">Book Now</a>
 </div>
 </nav>
 
@@ -2775,56 +2782,18 @@ body.no-scroll{overflow:hidden}
 <div class="hero-side">
 <p>Activity packages &amp; chauffeured transport with driver in Langkawi — arranged by one local team, so all you have to do is arrive.</p>
 <div class="hero-cta">
-  <a class="btn-sun" href="#perkhidmatan"><span>Plan your trip</span> <span class="sq"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a class="btn-sun" href="#home-cars"><span>Plan your trip</span> <span class="sq"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a class="hero-link" href="#aktiviti">See all activity packages</a>
 </div>
 </div>
 </div>
 
 <div class="hero-foot">
-  <span>Activity Packages</span>
   <span>Transport With Driver</span>
-  <a href="#perkhidmatan" aria-label="Scroll">Scroll <svg width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 1v13M1.5 9.5L6 14l4.5-4.5"/></svg></a>
+  <span>Activity Packages</span>
+  <a href="#home-cars" aria-label="Scroll">Scroll <svg width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 1v13M1.5 9.5L6 14l4.5-4.5"/></svg></a>
 </div>
 </header>
-
-<!-- INTRO -->
-<section class="intro" id="perkhidmatan">
-<div class="wrap">
-<div class="intro-top reveal">
-<div>
-<div class="eyebrow" style="margin-bottom:16px">About us</div>
-<h2 class="display"><i>One Team,</i><span>Your Whole Trip</span></h2>
-<div class="intro-copy">
-<p>We are based in Langkawi. From the boat out to the islands to the chauffeured car waiting at the jetty or airport — everything is arranged in one booking, with one number to call.</p>
-<p>Tell us your dates and we will plan the rest.</p>
-</div>
-</div>
-<div class="intro-photo bg" style="background-image:url('images/intro_eagle.jpg')" role="img" aria-label="Dataran Lang, Langkawi"></div>
-</div>
-<div class="trio reveal-stagger" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-<a href="#aktiviti"><span class="num">01</span><span class="serif">Activity Packages</span><span class="mute">Island hopping, Kilim mangroves, snorkeling, sunset cruises, cable car, ATV and park tickets.</span></a>
-<a href="#kereta"><span class="num">02</span><span class="serif">Transport With Driver</span><span class="mute">Airport &amp; jetty pickup. Sedans, MPVs &amp; vans for up to 12 pax with experienced local drivers.</span></a>
-</div>
-</div>
-</section>
-
-
-
-<!-- HOME: ACTIVITY BEST SELLERS -->
-<section class="acts-sec" id="home-acts">
-<div class="wrap">
-<div class="head reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-<div><div class="eyebrow" style="margin-bottom:14px">Best-selling activities</div><h2 class="display"><i>Sea, Mangrove</i><span>and Sky</span></h2></div>
-<div style="color:#C9C9C4;max-width:440px"><p>Four Langkawi must-dos. Open any package to see prices, what is included and add it to your booking cart.</p></div>
-</div>
-<div class="acts" id="homeActs"></div>
-<div class="more-row">
-  <span class="count" id="homeActsCount"></span>
-  <a class="btn-sun" href="#aktiviti"><span>View all packages</span> <span class="sq"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-</div>
-</div>
-</section>
 
 <!-- HOME: TRANSPORT WITH DRIVER -->
 <section class="rent reveal" id="home-cars">
@@ -2846,6 +2815,42 @@ body.no-scroll{overflow:hidden}
 <div class="cars" id="homeCars"></div>
 <div class="more-row">
   <a class="btn-sun" href="#kereta"><span>View all transport options</span> <span class="sq"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</div>
+</div>
+</section>
+
+<!-- HOME: ACTIVITY BEST SELLERS -->
+<section class="acts-sec" id="home-acts">
+<div class="wrap">
+<div class="head reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+<div><div class="eyebrow" style="margin-bottom:14px">Best-selling activities</div><h2 class="display"><i>Sea, Mangrove</i><span>and Sky</span></h2></div>
+<div style="color:#C9C9C4;max-width:440px"><p>Four Langkawi must-dos. Open any package to see prices, what is included and add it to your booking cart.</p></div>
+</div>
+<div class="acts" id="homeActs"></div>
+<div class="more-row">
+  <span class="count" id="homeActsCount"></span>
+  <a class="btn-sun" href="#aktiviti"><span>View all packages</span> <span class="sq"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</div>
+</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="perkhidmatan">
+<div class="wrap">
+<div class="intro-top reveal">
+<div>
+<div class="eyebrow" style="margin-bottom:16px">About us</div>
+<h2 class="display"><i>One Team,</i><span>Your Whole Trip</span></h2>
+<div class="intro-copy">
+<p>We are based in Langkawi. From the boat out to the islands to the chauffeured car waiting at the jetty or airport — everything is arranged in one booking, with one number to call.</p>
+<p>Tell us your dates and we will plan the rest.</p>
+</div>
+</div>
+<div class="intro-photo bg" style="background-image:url('images/intro_eagle.jpg')" role="img" aria-label="Dataran Lang, Langkawi"></div>
+</div>
+<div class="trio reveal-stagger" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<a href="#aktiviti"><span class="num">01</span><span class="serif">Activity Packages</span><span class="mute">Island hopping, Kilim mangroves, snorkeling, sunset cruises, cable car, ATV and park tickets.</span></a>
+<a href="#kereta"><span class="num">02</span><span class="serif">Transport With Driver</span><span class="mute">Airport &amp; jetty pickup. Sedans, MPVs &amp; vans for up to 12 pax with experienced local drivers.</span></a>
 </div>
 </div>
 </section>
@@ -3340,10 +3345,9 @@ Une expérience absolument exceptionnelle !&rdquo;</div>
     <span class="text">Booking Cart</span>
     <span class="badge cart-total-badge">0</span>
   </button>
-  <a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <span class="wa-pulse"></span>
-    <svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg>
-    <span>WhatsApp</span>
+  <a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp. Ask price and dates">
+    <span class="wa-icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-wa-logo"/></svg></span>
+    <span class="wa-text"><b>Chat with us</b><small>Ask price &amp; dates</small></span>
   </a>
 </div>
 
