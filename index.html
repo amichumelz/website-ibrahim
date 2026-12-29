@@ -1737,35 +1737,57 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
 }
 .wa-float{
   position:relative;
-  display:inline-flex;
-  align-items:center;
-  gap:11px;
-  padding:7px 20px 7px 7px;
-  border-radius:999px;
+  display:grid;
+  place-items:center;
+  width:62px;
+  height:62px;
+  border-radius:50%;
   background:#25D366;
-  color:#06281A;
+  color:#fff;
   box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 26px rgba(37,211,102,.6);
-  transition:transform .3s var(--ease),background .3s var(--ease);
 }
-.wa-float:hover{transform:translateY(-3px) scale(1.03);background:#3BE07A;color:#06281A}
+.wa-float:hover{color:#fff}
 /* Glow: two rings that spread out from behind the button */
 .wa-float::before,.wa-float::after{
   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
   background:#25D366;animation:waGlow 2.4s ease-out infinite;
 }
 .wa-float::after{animation-delay:1.2s}
-.wa-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:#1DA851;animation:waNudge 4.8s ease-in-out infinite}
-.wa-text{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
-.wa-text b{font-size:15px;font-weight:800}
-.wa-text small{font-size:12px;font-weight:600}
+.wa-icon{display:grid;animation:waNudge 4.8s ease-in-out infinite}
+.wa-icon svg{width:34px;height:34px}
+/* Chat bubble: pops out beside the button three times, and on hover or keyboard focus */
+.wa-bubble{
+  position:absolute;right:calc(100% + 16px);top:50%;
+  display:flex;flex-direction:column;
+  padding:11px 16px;border-radius:18px;
+  background:#fff;color:var(--deep);line-height:1.35;white-space:nowrap;
+  box-shadow:0 10px 30px rgba(18,30,28,.24);
+  transform-origin:100% 50%;
+  transform:translateY(-50%) scale(.3);opacity:0;visibility:hidden;
+  transition:transform .3s var(--ease),opacity .2s,visibility .3s;
+  animation:waBubble 22s 1.6s 3;
+}
+.wa-bubble::after{
+  content:"";position:absolute;right:-10px;top:50%;width:11px;height:20px;margin-top:-10px;
+  background:inherit;clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.wa-bubble b{font-size:14.5px;font-weight:800}
+.wa-bubble small{font-size:12.5px;font-weight:600;color:#137A3E}
+.wa-float:hover .wa-bubble,.wa-float:focus-visible .wa-bubble{animation:none;transform:translateY(-50%);opacity:1;visibility:visible}
 @keyframes waGlow{
   0%{transform:scale(1);opacity:.6}
-  100%{transform:scale(1.18,1.55);opacity:0}
+  100%{transform:scale(1.7);opacity:0}
 }
 @keyframes waNudge{
   0%,84%,100%{transform:rotate(0)}
   87%,93%{transform:rotate(-13deg)}
   90%,96%{transform:rotate(13deg)}
+}
+@keyframes waBubble{
+  0%{transform:translateY(-50%) scale(.3);opacity:0;visibility:visible}
+  1.4%{transform:translateY(-50%) scale(1.06);opacity:1}
+  2.2%,42%{transform:translateY(-50%) scale(1);opacity:1;visibility:visible}
+  43.5%,100%{transform:translateY(-50%) scale(.3);opacity:0;visibility:hidden}
 }
 
 .cart-float{
@@ -2444,10 +2466,10 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
 
   /* Floating Actions */
   .floating-actions{bottom:16px;right:16px}
-  .wa-float{gap:9px;padding:5px 15px 5px 5px}
-  .wa-icon{width:38px;height:38px}
-  .wa-text b{font-size:14px}
-  .wa-text small{font-size:11px}
+  .wa-float{width:58px;height:58px}
+  .wa-bubble{padding:10px 13px}
+  .wa-bubble b{font-size:13.5px}
+  .wa-bubble small{font-size:12px}
   .cart-float span.text{display:none}
   .cart-float{padding:13px;border-radius:50%}
 
@@ -2462,6 +2484,7 @@ footer{background:#0E1816;color:#E6E3DB;padding:56px var(--pad) 28px;font-size:1
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .wa-float::before,.wa-float::after,.wa-icon{animation:none}
+  .wa-bubble{animation:none;transition:none}
   .reveal,.reveal-stagger>*, .act, .car, .car-stage img, .home-feat, .home-sm{transition:none!important;opacity:1!important;transform:none!important}
 }
 
@@ -2605,7 +2628,7 @@ body.no-scroll{overflow:hidden}
 #home-cars .rent-hero h2{margin:6px 0 12px}
 .home-main{gap:18px}
 .cart-float[hidden]{display:none}
-@media (min-width:981px){.hero-foot{padding-right:215px}}
+@media (min-width:981px){.hero-foot{padding-right:160px}}
 @media (max-width:680px){footer{padding-bottom:96px}.cars{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media (max-width:680px){.acts-page{padding-top:28px!important}}
@@ -3347,7 +3370,7 @@ Une expérience absolument exceptionnelle !&rdquo;</div>
   </button>
   <a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp. Ask price and dates">
     <span class="wa-icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-wa-logo"/></svg></span>
-    <span class="wa-text"><b>Chat with us</b><small>Ask price &amp; dates</small></span>
+    <span class="wa-bubble"><b>Hi! 👋 Need a driver or a tour?</b><small>Chat with us on WhatsApp</small></span>
   </a>
 </div>
 
